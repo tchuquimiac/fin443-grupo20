@@ -82,7 +82,7 @@ Desde el entorno de Claude no se puede acceder a Yahoo Finance ni al Banco Centr
 
 ## 5. Límites del uso de IA
 - La IA no decidió la pregunta ni el método: vienen de la inscripción del grupo.
-- La IA no tuvo acceso a WoS/JCR: el cuartil lo confirma el grupo.
+- La IA no tuvo acceso a WoS/JCR: el cuartil lo confirmó el grupo. Mateo Campos revisó las 6 revistas en el JCR 2025 (acceso UAI, 28-11-2026): Journal of Financial Economics, The Review of Financial Studies, Journal of Political Economy, Journal of Financial and Quantitative Analysis y European Journal of Operational Research son Q1, y Journal of Financial Markets es Q2 (94/243 en Business, Finance). Las 15 referencias cumplen WoS Q1–Q2. Detalle en `verificaciones/cuartiles_jcr_2025.md`.
 - La IA no envió correos ni hizo commits con la cuenta de Nicolás, Mateo o Vicente: cada uno subió lo suyo con su propia cuenta.
 - Ningún PDF disponible es la versión publicada: 13 son working papers, uno es el manuscrito aceptado (Platanakis et al.) y otro un manuscrito del autor (Amihud). Por eso la columna `pagina` indica en qué versión se comprobó cada uso.
 
