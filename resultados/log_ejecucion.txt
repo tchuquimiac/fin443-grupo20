@@ -386,4 +386,4 @@ E2 NUGGET FC - ESTRATEGIAS BASADAS EN RIESGO VS 1/N EN EL IPSA (datos públicos)
 RESUMEN
 ==============================================================================
   627 cifras registradas en resultados/cifras_informe.csv
-  Tiempo total: 37.3 s
+  Tiempo total: 34.3 s

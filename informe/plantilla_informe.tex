@@ -23,7 +23,8 @@
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
 \titlespacing*{\section}{0pt}{8pt}{3pt}
 \titlespacing*{\subsection}{0pt}{5pt}{2pt}
-\newcommand{\cid}[1]{\,{\fontsize{5.5}{6}\selectfont\color{black!55}[#1]}}
+\newcommand{\cid}[1]{\,{\fontsize{5.5}{6}\selectfont\color{black!55}\def\_{\textunderscore\allowbreak}[#1]}}  % el ID puede cortarse después de un guion bajo
+\setlength{\emergencystretch}{2.5em}
 \newcommand{\desccsv}[1]{#1}
 \newcommand{\anio}[1]{#1}
 \newcommand{\lineas}[1]{#1}
@@ -41,7 +42,7 @@ Programación en Finanzas (FIN443), Magíster en Finanzas UAI · \today\\
 \end{center}
 
 \vspace{-2pt}
-\noindent\colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Cómo leer las cifras.} Ningún número de este informe se escribió a mano. Cada uno va seguido de su identificador en gris\cid{ID}: el mismo ID aparece en la consola al correr \texttt{python codigo/main.py}, en \texttt{resultados/cifras\_informe.csv} y en \texttt{resultados/mapa\_cifras\_informe.csv}, junto con la línea de \texttt{codigo/main.py} que lo calcula. Las tablas indican el prefijo de sus IDs y, al pie, la línea que calcula cada columna. El informe lo arma \texttt{informe/generar\_informe.py} reemplazando cada marcador por el valor del CSV.}}
+\noindent\colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Cómo leer las cifras.} Ningún número de este informe se escribió a mano. Cada uno va seguido de su identificador en gris\cid{ID}: el mismo ID aparece en la consola al correr \texttt{python codigo/main.py}, en \texttt{resultados/cifras\_informe.csv} y en \texttt{informe/mapa\_cifras\_informe.csv}, junto con la línea de \texttt{codigo/main.py} que lo calcula. Las tablas indican el prefijo de sus IDs y, al pie, la línea que calcula cada columna. El informe lo arma \texttt{informe/generar\_informe.py} reemplazando cada marcador por el valor del CSV.}}
 
 \section{Pregunta y motivación}
 \textbf{Pregunta.} ¿Superan fuera de muestra las carteras de mínima varianza, paridad de riesgo y escaladas por volatilidad (\emph{volatility-managed}) al portafolio 1/N en las acciones del IPSA, una vez descontados los costos de transacción? ¿Y a partir de qué costo deja cada una de superarlo?
@@ -134,7 +135,7 @@ Estrategia & bruto & neto & neto vs 1/N & neto & neto & mensual & anual\\
 \par\smallskip\raggedright\scriptsize Rotación: promedio de $\sum|\Delta w|$ desde el segundo rebalanceo. El ETF se muestra con su retorno de mercado (ya neto de los costos del fondo). <<LINEAS:principal>>
 \end{table}
 
-\textbf{Sin costos (Tabla~\ref{tab:principal}).} 1/N logra un Sharpe de <<T1.EW.sharpe|n3>>, más que el ETF del IPSA (<<T1.ETF_IPSA.sharpe|n3>>). La mínima varianza cumple lo que promete en riesgo, con volatilidad de <<T1.GMV_LW.vol|p1>> contra <<T1.EW.vol|p1>> de 1/N, como en \cita{chan1999}, pero rinde menos y su Sharpe cae a <<T1.GMV_LW.sharpe|n3>>: el sesgo hacia acciones de bajo riesgo que motivan \cita{ang2009} en mercados desarrollados no paga en este período del IPSA. La paridad de riesgo es casi idéntica a 1/N (<<T1.ERC_LW.sharpe|n3>>). Markowitz quiebra a los pocos meses (<<T1Q.MV_M|d>>): su exposición bruta promedio es <<C05|s>> veces el capital (promedio y máximo), el síntoma de los pesos ruidosos que describen \cita{brandt2009}. Las <<O05|n0>> estrategias de Markowitz y sus versiones escaladas pierden todo. Tu y Zhou tiene el mayor Sharpe bruto (<<T1.TZ_M.sharpe|n3>>), pero con volatilidad de <<T1.TZ_M.vol|p0>> y una caída máxima de <<T1.TZ_M.mdd|p0>>.
+\textbf{Sin costos (Tabla~\ref{tab:principal}).} 1/N logra un Sharpe de <<T1.EW.sharpe|n3>>, más que el ETF del IPSA (<<T1.ETF_IPSA.sharpe|n3>>). La mínima varianza cumple lo que promete en riesgo, con volatilidad de <<T1.GMV_LW.vol|p1>> contra <<T1.EW.vol|p1>> de 1/N, como en \cita{chan1999}, pero rinde menos y su Sharpe cae a <<T1.GMV_LW.sharpe|n3>>: el sesgo hacia acciones de bajo riesgo que motivan \cita{ang2009} en mercados desarrollados no paga en este período del IPSA. La paridad de riesgo es casi idéntica a 1/N (<<T1.ERC_LW.sharpe|n3>>). Markowitz quiebra a los pocos meses (<<T1Q.MV_M|d>>): su exposición bruta promedio es <<C05|s>> veces el capital (promedio y máximo), el síntoma de los pesos ruidosos que describen \cita{brandt2009}. Las <<O05|n0>> estrategias de Markowitz (muestral y Ledoit-Wolf, con y sin escalamiento) pierden todo. Tu y Zhou tiene el mayor Sharpe bruto (<<T1.TZ_M.sharpe|n3>>), pero con volatilidad de <<T1.TZ_M.vol|p0>> y una caída máxima de <<T1.TZ_M.mdd|p0>>.
 
 \textbf{Con costos.} El medio spread mediano es <<S02|p2>>. 1/N paga <<T2.EW.costo_anual|p2>> al año; la mínima varianza (LW), <<T2.GMV_LW.costo_anual|p2>>; Tu y Zhou, <<T2.TZ_M.costo_anual|p1>>. Netos, 1/N queda en <<T2.EW.sharpe|n3>> y la paridad de riesgo (LW) en <<T2.ERC_LW.sharpe|n3>> (diferencia <<T2.ERC_LW.dif_sharpe_vs_1N|n3>>). Solo superan a 1/N en Sharpe neto las dos versiones de Tu y Zhou (<<O08|s>>), y la muestral crece apenas <<T2.TZ_M.cagr|p1>> al año contra <<T2.EW.cagr|p1>> de 1/N: el Sharpe usa la media aritmética, y con esa volatilidad la riqueza casi no crece. El escalamiento por volatilidad empeora todas las carteras: en <<O06|n0>> de <<O07|n0>> carteras base la versión escalada tiene menor Sharpe neto que la original (Figura~\ref{fig:riqueza}).
 
@@ -147,6 +148,7 @@ Estrategia & bruto & neto & neto vs 1/N & neto & neto & mensual & anual\\
 \begin{table}[t]
 \centering\footnotesize
 \caption{Costo de equilibrio y significancia frente a 1/N. IDs: T3.\textit{estrategia}.\textit{columna} y T4.\textit{estrategia}.\textit{columna}.}\label{tab:equilibrio}
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{lrrrrrrrr}
 \toprule
 & Costo AR & $c^{*}$ & & $\Delta$ Sharpe & Error & \multicolumn{3}{c}{p-valor}\\
@@ -156,7 +158,7 @@ Estrategia & (pb) & (pb) & $k^{*}$ & neto anual & estándar & HAC & bootstrap & 
 <<TABLA:equilibrio>>
 \bottomrule
 \end{tabular}
-\par\smallskip\raggedright\scriptsize Costo AR: mediana del costo estimado por unidad transada. $c^{*}$ y $k^{*}$ vacíos (—): la estrategia no supera a 1/N ni sin costos. Las estrategias que quiebran no se prueban. <<LINEAS:equilibrio>>
+\par\smallskip\raggedright\scriptsize Costo AR: mediana del costo estimado por unidad transada. $c^{*}$ y $k^{*}$ vacíos (—): la estrategia no supera a 1/N ni sin costos. Las estrategias que quiebran no se prueban. El $\Delta$ Sharpe del test usa los momentos sin corrección por grados de libertad \citap{ledoit2008}, por eso puede diferir de la Tabla~\ref{tab:principal} en el último decimal. <<LINEAS:equilibrio>>
 \end{table}
 
 \textbf{Costo de equilibrio (Tabla~\ref{tab:equilibrio}, Figura~\ref{fig:sharpecosto}).} Las únicas que superan a 1/N sin costos son las de Tu y Zhou. La versión muestral deja de hacerlo con un costo de <<T3.TZ_M.c_equilibrio_pb|n0>> pb por unidad transada, contra un costo estimado de <<T3.TZ_M.costo_estimado_pb|n0>> pb; dicho de otro modo, los costos tendrían que multiplicarse por <<T3.TZ_M.k_equilibrio|n2>>. El resto no supera a 1/N ni con costo cero, así que para ellas no existe costo de equilibrio: su desventaja no viene de los costos. El costo estimado de 1/N por unidad transada es <<B01|p2>>.
@@ -174,7 +176,8 @@ Estrategia & (pb) & (pb) & $k^{*}$ & neto anual & estándar & HAC & bootstrap & 
 \caption{Robustez: diferencia de Sharpe neto contra 1/N cambiando un supuesto a la vez. IDs: T6.\textit{estrategia}.\textit{columna}.}\label{tab:robustez}
 \begin{tabular}{lrrrrr}
 \toprule
-Estrategia & Principal & R1: ventana <<PAR.ROB_VENTANA_LARGA|n0|x>> d & R2: desde <<PAR.ROB_INICIO_SUBPERIODO|d|x>> & R4: tope <<PAR.ROB_VM_TOPE|n0|x>> & R3: p (bloque <<PAR.ROB_BOOT_BLOQUE|n0|x>>)\\
+& & R1: ventana & R2: desde & R4: tope & R3: p\\
+Estrategia & Principal & <<PAR.ROB_VENTANA_LARGA|n0|x>> días & <<PAR.ROB_INICIO_SUBPERIODO|d|x>> & <<PAR.ROB_VM_TOPE|n0|x>> & (bloque <<PAR.ROB_BOOT_BLOQUE|n0|x>>)\\
 \midrule
 <<TABLA:robustez>>
 \bottomrule
@@ -216,7 +219,7 @@ ID & Qué se comprueba (texto que imprime el código) & Resultado & Línea que l
 \end{tabular}
 \end{center}
 
-\textbf{Replicación en otro computador.} Corrimos el proyecto en tres entornos con versiones distintas de Python, pandas y numpy, uno de ellos un clon limpio del repositorio con un entorno recién instalado desde \texttt{requirements.txt}. \texttt{codigo/comparar\_corridas.py} compara las cifras una por una y deja el resultado en \texttt{resultados/verificaciones/}: coinciden todas, salvo diferencias de redondeo de máquina, y este informe sale idéntico. La primera comparación encontró una diferencia real: \texttt{stack()} trata distinto los datos faltantes según la versión de pandas. Se corrigió. La composición del índice se contrasta automáticamente con la lista oficial de MSCI y con conteos de prensa (sección 2 de la consola); los retornos extremos se contrastaron con eventos conocidos (\texttt{qa\_retornos\_extremos.csv}); cada referencia se verificó en Crossref (DOI) y en su PDF (página en \texttt{referencias\_E2.csv}). El uso de IA y lo que el grupo verificó están en \texttt{bitacora\_ia.md}.
+\textbf{Replicación en otro computador.} Corrimos el proyecto en siete entornos con versiones distintas de Python, pandas y numpy (incluidas las mínimas de \texttt{requirements.txt}), en Linux y en Windows (con Spyder); varios son clones limpios del repositorio con un entorno recién instalado. El script \texttt{comparar\_corridas.py} (en \texttt{codigo/}) compara las cifras una por una y deja el resultado en \texttt{verificaciones/}: coinciden todas, salvo diferencias de redondeo de máquina, y este informe sale idéntico. Además, si se borra \texttt{resultados/} completo, el comando lo vuelve a generar entero, con las mismas cifras. La primera comparación encontró una diferencia real: \texttt{stack()} trata distinto los datos faltantes según la versión de pandas. Se corrigió. La composición del índice se contrasta automáticamente con la lista oficial de MSCI y con conteos de prensa (sección 2 de la consola); los retornos extremos se contrastaron con eventos conocidos (\texttt{qa\_retornos\_extremos.csv}); cada referencia se verificó en Crossref (DOI) y en su PDF (página en \texttt{referencias\_E2.csv}). El uso de IA y lo que el grupo verificó están en \texttt{bitacora\_ia.md}.
 
 \section{Conclusiones y ficha de riesgo}
 En las acciones del IPSA, entre <<O01|d>> y <<O02|d>>, ninguna estrategia basada en riesgo supera a 1/N con significancia estadística después de costos. La paridad de riesgo la iguala, la mínima varianza baja la volatilidad pero también el retorno, y el escalamiento por volatilidad la empeora. Las carteras que estiman retornos esperados son frágiles: Markowitz quiebra y la ventaja de Tu y Zhou desaparece en el subperíodo reciente. Al elegir acciones, como anticipan \cita{platanakis2021}, y con una muestra de este largo, la diversificación ingenua es una vara difícil de superar.

@@ -24,7 +24,7 @@ Todas las líneas citadas son de `codigo/main.py`. Las cifras llevan su ID de `r
   - corrí `codigo/00_descargar_datos.py` (Yahoo Finance: precios OHLC, volumen y dividendos);
   - exporté la TPM desde la Base de Datos Estadísticos del Banco Central;
   - revisé la reconstrucción de la composición histórica del IPSA (`datos/ipsa_eventos.csv`): 20 fechas de revisión, cada una con su fuente (U05).
-- **Corridas de verificación en mi computador:** la última fue en Windows con Spyder, y las 626 cifras comunes coinciden con las del repositorio (`resultados/verificaciones/comparacion_pc_tomas_windows_spyder.txt`).
+- **Corridas de verificación en mi computador:** la última fue en Windows con Spyder, y las 626 cifras comunes coinciden con las del repositorio (`verificaciones/comparacion_pc_tomas_windows_spyder.txt`).
 - **Repositorio y entrega:** push inicial, colaboradores, enlace en Webcursos.
 
 ---
@@ -115,7 +115,7 @@ Todas las líneas citadas son de `codigo/main.py`. Las cifras llevan su ID de `r
 - **¿Cómo se rastrea una cifra del informe?**
   - En la consola cada cifra sale como `[ID] valor ← línea N`.
   - `resultados/cifras_informe.csv` tiene la descripción, el valor y la línea de cada una.
-  - `resultados/mapa_cifras_informe.csv` dice en qué sección y línea del informe aparece cada número.
+  - `informe/mapa_cifras_informe.csv` dice en qué sección y línea del informe aparece cada número.
 - **¿Cómo hacemos una modificación en vivo?**
   1. cambiar un valor en la PARTE 0 de `main.py` (líneas 40–74): por ejemplo `VENTANA`, `GAMMA`, `EXCLUIR_NEMOS`, `COSTOS_FIJOS_PB` o `FIN_MUESTRA`;
   2. antes, copiar `resultados/cifras_informe.csv`;

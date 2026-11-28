@@ -1,0 +1,11 @@
+Verificación en un entorno nuevo (28-11-2026): clon del repositorio desde GitHub, entorno virtual nuevo y resultados/ borrado antes de correr.
+Entorno de la corrida: Python 3.10.20, numpy 2.2.6, pandas 2.3.3, scipy 1.15.3, matplotlib 3.10.9 (instalado con pip install -r requirements.txt), Linux.
+Comando: python <clon>/codigo/main.py, ejecutado desde otra carpeta (para comprobar que no depende de la carpeta de trabajo).
+A = resultados/cifras_informe.csv del repositorio; B = resultados/cifras_informe.csv que generó esa corrida.
+
+Entorno de esta comparación: Python 3.10.20, pandas 2.3.3, numpy 2.2.6, Linux 6.18.44-fc-v880
+A: resultados/cifras_informe.csv  (627 cifras)
+B: /tmp/clon_py310/resultados/cifras_informe.csv  (627 cifras)
+Cifras comparadas: 627; iguales (tolerancia relativa 1e-10): 627; distintas: 0
+  idénticas bit a bit: 553; mayor diferencia relativa en las demás (sin contar residuos < 1e-8): 9.3e-14
+[OK] Las dos corridas producen las mismas cifras.

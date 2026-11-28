@@ -4,7 +4,7 @@ Pregunta: ¿Las estrategias de mínima varianza, paridad de riesgo y volatility-
 acciones del IPSA fuera de muestra, una vez descontados costos de transacción estimados con datos públicos?
 
 Lee solo datos/ (no usa internet), imprime cada cifra con su identificador y guarda todo en resultados/:
-  log_ejecucion.txt (copia de la consola), cifras_informe.csv (cada cifra con su ID), tablas/, series/.
+  log_ejecucion.txt (copia de la consola), cifras_informe.csv (cada cifra con su ID), tablas/, series/, figuras/.
 Parámetros: PARTE 0 de este mismo archivo.
 """
 

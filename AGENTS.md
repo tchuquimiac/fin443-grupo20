@@ -12,7 +12,7 @@ Proyecto E2 de FIN443 (Nugget FC): carteras basadas en riesgo vs 1/N en el IPSA,
    - No reportes números calculados fuera del código.
 5. **El informe no lleva números escritos a mano.**
    - Edita `informe/plantilla_informe.tex` usando marcadores `<<ID|formato>>` y regenera con `python informe/generar_informe.py`.
-   - `resultados/auditoria_informe.txt` debe decir 0 números escritos a mano.
+   - `informe/auditoria_informe.txt` debe decir 0 números escritos a mano.
 6. **Citas:** solo las 15 de `referencias_E2.csv` y las fuentes de métodos de `informe/fuentes_metodo.csv`. Toda afirmación atribuida a un artículo debe estar en su PDF, con la página anotada en `referencias_E2.csv`.
 7. **Después de cualquier cambio de código:**
    - corre `main.py` y confirma 16 validaciones [OK] (V01–V16) en la sección 10 de la consola;

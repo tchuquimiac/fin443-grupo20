@@ -1,7 +1,10 @@
 __pycache__/
 *.pyc
+.venv/
+venv/
 informe/*.aux
 informe/*.log
 informe/*.out
 informe/informe.pdf
 .spyproject/
+.ipynb_checkpoints/

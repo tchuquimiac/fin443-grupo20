@@ -1,15 +1,15 @@
 """Compara dos corridas del proyecto: ¿dan las mismas cifras en otro computador?
 
-USO 1 (cada integrante, en su computador, después de clonar el repositorio):
+USO 1 (en cualquier computador, después de clonar el repositorio):
       python codigo/comparar_corridas.py <nombre>
    1) guarda una copia de resultados/ tal como viene en el repositorio;
-   2) corre python codigo/main.py y guarda su consola en resultados/verificaciones/corrida_<nombre>.txt;
-   3) compara cifra por cifra con la copia y guarda resultados/verificaciones/comparacion_<nombre>.txt;
+   2) corre python codigo/main.py y guarda su consola en verificaciones/corrida_<nombre>.txt;
+   3) compara cifra por cifra con la copia y guarda verificaciones/comparacion_<nombre>.txt;
    4) deja resultados/ como venía del repositorio (solo quedan los dos archivos nuevos de verificaciones/).
-   Esos dos archivos son los que cada integrante sube con su cuenta de GitHub.
 
-USO 2 (comparar dos archivos cualesquiera):
+USO 2 (comparar dos archivos cualesquiera, por ejemplo antes y después de cambiar un parámetro):
       python codigo/comparar_corridas.py <cifras_A.csv> <cifras_B.csv> [etiqueta]
+   Con [etiqueta] guarda el resultado en verificaciones/comparacion_<etiqueta>.txt.
 
 Compara cada ID de cifras_informe.csv: textos exactos y números con tolerancia relativa 1e-10 (y absoluta 1e-12):
 entre versiones distintas de numpy/pandas el último dígito binario puede cambiar (≈1e-13 relativo), lo que no
@@ -30,7 +30,7 @@ import pandas as pd
 TOL_REL, TOL_ABS = 1e-10, 1e-12
 OPCIONALES = {"V01": "scikit-learn"}   # validación que main.py omite si falta ese paquete
 RAIZ = Path(__file__).resolve().parents[1]
-VERIF = RAIZ / "resultados" / "verificaciones"
+VERIF = RAIZ / "verificaciones"
 
 
 def comparar(a, b):
@@ -78,7 +78,7 @@ def entorno():
 def guardar(texto, nombre_archivo):
     VERIF.mkdir(parents=True, exist_ok=True)
     (VERIF / nombre_archivo).write_text(texto + "\n", encoding="utf-8")
-    print(f"Guardado en resultados/verificaciones/{nombre_archivo}")
+    print(f"Guardado en verificaciones/{nombre_archivo}")
 
 
 def mi_corrida(nombre):
@@ -86,7 +86,7 @@ def mi_corrida(nombre):
     res = RAIZ / "resultados"
     respaldo = Path(tempfile.mkdtemp(prefix="resultados_repo_"))
     if res.exists():
-        shutil.copytree(res, respaldo / "resultados", ignore=shutil.ignore_patterns("verificaciones"))
+        shutil.copytree(res, respaldo / "resultados")
     print(f"Corriendo python codigo/main.py en este computador ({nombre})... (1 a 2 minutos)")
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     p = subprocess.run([sys.executable, str(RAIZ / "codigo" / "main.py")], capture_output=True, text=True,
@@ -115,7 +115,7 @@ def mi_corrida(nombre):
                 destino.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f, destino)
     shutil.rmtree(respaldo, ignore_errors=True)
-    print("resultados/ quedó como en el repositorio; súbanse solo los dos archivos nuevos de resultados/verificaciones/.")
+    print("resultados/ quedó como en el repositorio; los dos archivos nuevos están en verificaciones/.")
     return ok
 
 

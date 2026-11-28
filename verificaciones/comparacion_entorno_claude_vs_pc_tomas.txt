@@ -1,3 +1,7 @@
+Nota agregada el 28-11-2026 al ordenar la carpeta (la salida de abajo no se editó):
+comparación del 27-11-2026 entre la corrida del entorno de Claude (A: Python 3.13, pandas 3.0.5; la tabla de cifras se guardó fuera del repositorio)
+y la corrida de python codigo/main.py en el computador de Tomás (B: máquina Linux de la aplicación de escritorio, Python 3.10.12, pandas 2.3.3, numpy 2.2.6).
+
 Entorno de esta comparación: Python 3.10.12, pandas 2.3.3, numpy 2.2.6, Linux 6.8.0-149-generic
 A: ../planificacion/cifras_entorno_claude_pandas3.csv  (627 cifras)
 B: resultados/cifras_informe.csv  (627 cifras)

@@ -7,10 +7,10 @@ Uso (después de correr python codigo/main.py):   python informe/generar_informe
 Produce:
   informe/informe.tex                   la plantilla con los valores ya puestos (se puede revisar línea a línea)
   informe.pdf                           si hay xelatex instalado (TeX Live o MiKTeX); si no, solo el .tex
-  resultados/mapa_cifras_informe.csv    cada número del informe: ID, valor en el CSV, texto impreso, sección,
+  informe/mapa_cifras_informe.csv       cada número del informe: ID, valor en el CSV, texto impreso, sección,
                                         línea de la plantilla y la línea de codigo/main.py que lo calcula
-  resultados/citas_por_seccion.csv      en qué secciones se cita cada referencia (y si coincide con 'uso')
-  resultados/auditoria_informe.txt      números literales que quedaron en el texto (deben ser solo nombres,
+  informe/citas_por_seccion.csv         en qué secciones se cita cada referencia (y si coincide con 'uso')
+  informe/auditoria_informe.txt         números literales que quedaron en el texto (deben ser solo nombres,
                                         números de ecuaciones de los papers o constantes de fórmulas)
 
 Formatos: n0..n4 (decimales), p0..p2 (fracción -> %), q1..q2 (valor ya en %), d (fecha dd-mm-aaaa), y (año),
@@ -32,8 +32,8 @@ CIFRAS = RAIZ / "resultados" / "cifras_informe.csv"
 REFS = RAIZ / "referencias_E2.csv"
 FUENTES = INF / "fuentes_metodo.csv"
 SALIDA_TEX = INF / "informe.tex"
-MAPA = RAIZ / "resultados" / "mapa_cifras_informe.csv"
-AUDIT = RAIZ / "resultados" / "auditoria_informe.txt"
+MAPA = INF / "mapa_cifras_informe.csv"
+AUDIT = INF / "auditoria_informe.txt"
 
 # Claves de cita de las 15 referencias registradas (n de referencias_E2.csv -> clave usada en la plantilla)
 CLAVES_15 = {1: "daniel2016", 2: "ang2009", 3: "bekaert1997", 4: "harvey1995", 5: "hou2020", 6: "harvey2016",
@@ -245,7 +245,7 @@ def tabla_validacion():
 
 def secciones_por_cita(txt):
     """Dónde cita el informe cada referencia (§sección o §sección.subsección) y si coincide con la columna 'uso'
-    de referencias_E2.csv. Se escribe en resultados/citas_por_seccion.csv."""
+    de referencias_E2.csv. Se escribe en informe/citas_por_seccion.csv."""
     sec = sub = 0
     donde = {}
     for linea in txt.split("\n"):
@@ -266,7 +266,7 @@ def secciones_por_cita(txt):
                       "declarado_pero_no_citado": " ".join(falta)})
         if falta:
             print(f"  AVISO: {c} dice usarse en {falta} pero el informe no la cita ahí")
-    pd.DataFrame(filas).to_csv(RAIZ / "resultados" / "citas_por_seccion.csv", index=False)
+    pd.DataFrame(filas).to_csv(INF / "citas_por_seccion.csv", index=False)
 
 
 def nota_lineas(columnas):
