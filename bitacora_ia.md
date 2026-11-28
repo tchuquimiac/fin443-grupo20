@@ -19,6 +19,7 @@ Desde el entorno de Claude no se puede acceder a Yahoo Finance ni al Banco Centr
 8. *Línea de cálculo:* "Quiero que la consola muestre también qué línea exactamente calcula el número… lo mismo con los otros docs… de qué línea de código se calculó eso y en qué código."
 9. *Auditoría y un solo código:* "Quiero que le hagas una auditoría completa a todo lo que creamos y los entregables, veas de nuevo papers, instrucciones de la E2, y compares con el informe… lo ideal… que el code sea solo uno, y que se conecte a la carpeta de los datos… es clave que cumplamos con todo lo que se nos exige." (Decisión de Tomás: un solo `codigo/main.py`.)
 10. *Corrida en Windows + Spyder (28-11):* "Ya, clone el repo, y corrí main.py, y este fue el output… Es clave que todo lo que puedas chequear tú directamente del GitHub lo veas tú." (Tomás pegó la consola; Claude revisó su `log_ejecucion.txt` y `cifras_informe.csv` en su carpeta.)
+11. *Notas de defensa (28-11):* "Entrégame qué poner en las notas de Mateo… crea todo… ciérrame defensa notas Tomás también y completa más contribuciones.md… según lo que equivalen esas referencias en el informe y modelo."
 
 ## 3. Qué produjo la IA
 - El plan por fases y la memoria técnica del proyecto (fuera del repositorio).
@@ -26,6 +27,7 @@ Desde el entorno de Claude no se puede acceder a Yahoo Finance ni al Banco Centr
 - `datos/ipsa_eventos.csv`: los eventos de entrada y salida del IPSA, cada uno con su fuente pública.
 - Todo `codigo/` y `informe/`, y los borradores de `referencias_E2.csv`, `LEEME.md`, `contribuciones.md` y esta bitácora.
 - La unión del código en un solo `codigo/main.py` (antes eran `config.py` y 13 módulos). Se hizo con un script mecánico que no toca los cálculos: las 627 cifras y todas las tablas y series quedaron idénticas a las de la versión por módulos.
+- Los borradores de `defensa/notas_tomas.md`, `defensa/notas_mateo.md` y `defensa/notas_vicente.md`, armados desde `referencias_E2.csv`, el texto de los PDF, el informe y `resultados/cifras_informe.csv` (cada dato lleva su página o su ID). Cada responsable los revisa y los edita.
 
 ## 4. Qué verificó el grupo y cómo
 **Que las cifras salen del código y se reproducen**
