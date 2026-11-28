@@ -1,0 +1,333 @@
+% PLANTILLA DEL INFORME E2 (Nugget FC). NO ESCRIBIR NÚMEROS A MANO: cada número es <<ID|formato>> y lo pone
+% informe/generar_informe.py desde resultados/cifras_informe.csv (que escribe python codigo/main.py).
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{spanish}
+\usepackage[a4paper,top=1.9cm,bottom=2cm,left=2.1cm,right=2.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!50!black,citecolor=black]{hyperref}
+\graphicspath{{../resultados/figuras/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlist{nosep,leftmargin=1.3em}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\newcommand{\cid}[1]{\,{\fontsize{5.5}{6}\selectfont\color{black!55}[#1]}}
+\newcommand{\desccsv}[1]{#1}
+\newcommand{\anio}[1]{#1}
+\newcommand{\lineas}[1]{#1}
+\gappto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\renewcommand{\arraystretch}{1.05}
+\newenvironment{refs}{\small\begin{list}{}{\setlength{\leftmargin}{1.2em}\setlength{\itemindent}{-1.2em}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}}}{\end{list}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries ¿Le ganan las carteras basadas en riesgo a 1/N en el IPSA?}\\[2pt]
+{\large Evidencia fuera de muestra, neta de costos y con datos públicos (2018--2026)}\\[5pt]
+Grupo Nugget FC: Tomás Chuquimia, Nicolás Lama, Mateo Campos y Vicente Parodi\\
+Programación en Finanzas (FIN443), Magíster en Finanzas UAI · \today\\
+{\small Repositorio: \url{https://github.com/tchuquimiac/fin443-grupo20} · un comando: \texttt{python codigo/main.py}}
+\end{center}
+
+\vspace{-2pt}
+\noindent\colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Cómo leer las cifras.} Ningún número de este informe se escribió a mano. Cada uno va seguido de su identificador en gris\cid{ID}: el mismo ID aparece en la consola al correr \texttt{python codigo/main.py}, en \texttt{resultados/cifras\_informe.csv} y en \texttt{resultados/mapa\_cifras\_informe.csv}, junto con la línea de \texttt{codigo/main.py} que lo calcula. Las tablas indican el prefijo de sus IDs y, al pie, la línea que calcula cada columna. El informe lo arma \texttt{informe/generar\_informe.py} reemplazando cada marcador por el valor del CSV.}}
+
+\section{Pregunta y motivación}
+\textbf{Pregunta.} ¿Superan fuera de muestra las carteras de mínima varianza, paridad de riesgo y escaladas por volatilidad (\emph{volatility-managed}) al portafolio 1/N en las acciones del IPSA, una vez descontados los costos de transacción? ¿Y a partir de qué costo deja cada una de superarlo?
+
+Chile es un buen caso de prueba. Los mercados emergentes tienen volatilidad alta y variable en el tiempo y sus retornos dependen más de la información local (Harvey, 1995; Bekaert y Harvey, 1997), y, al elegir acciones individuales (y no clases de activos), el error de estimación de una cartera optimizada pesa más que su beneficio (Platanakis et al., 2021).
+
+\textbf{Respuesta corta: no.} En 1924\cid{O03} días fuera de muestra, ninguna de las 13\cid{P02} estrategias comparadas tiene un Sharpe neto significativamente distinto del de 1/N (0\cid{P01} rechazos al 5\,\%\cid{PAR.ALFA} con el ajuste de Holm). La paridad de riesgo prácticamente iguala a 1/N; la mínima varianza y todas las versiones escaladas quedan por debajo; Markowitz pierde todo el capital, y Tu y Zhou solo gana en Sharpe a costa de una volatilidad de 134\,\%\cid{T2.TZ\_M.vol} anual.
+
+\section{Literatura}
+\textbf{1/N como vara.} DeMiguel et al. (2009) muestran que las carteras optimizadas con parámetros estimados no superan de forma consistente a 1/N fuera de muestra. Platanakis et al. (2021) precisan cuándo: media-varianza conviene para repartir entre clases de activos, pero 1/N es mejor para elegir acciones, porque con acciones individuales el error de estimación pesa más. Nuestro problema es justamente de selección de acciones.
+
+\textbf{El problema es estimar.} Estimar medias y covarianzas para optimizar da pesos ruidosos e inestables (Brandt et al., 2009), y el poder predictivo del premio por riesgo fuera de muestra es pequeño; una variable útil puede rendir mal fuera de muestra durante períodos largos (Campbell y Thompson, 2008). Por eso interesan las carteras que solo usan la covarianza: optimizar ayuda a controlar el riesgo y la mínima varianza tiene menor volatilidad fuera de muestra que la equiponderada, aunque distintos modelos de covarianza rinden parecido (Chan et al., 1999). El encogimiento de Ledoit y Wolf reduce el error de estimación de la covarianza (Ledoit y Wolf, 2004); Tu y Zhou (2011) combinan 1/N con Markowitz; y DeMiguel et al. (2015) muestran que ignorar los costos o el error de estimación produce grandes pérdidas fuera de muestra. A favor de sesgar hacia acciones de bajo riesgo, Ang et al. (2009) documentan que las acciones con alta volatilidad idiosincrática rinden poco en los mercados desarrollados.
+
+\textbf{Escalar por volatilidad.} Moreira y Muir (2017) escalan la exposición en proporción inversa a la varianza reciente, y Daniel y Moskowitz (2016) muestran que escalar el momentum según el pronóstico de su media y varianza mejora su Sharpe. En los mercados emergentes la volatilidad es alta y cambia en el tiempo (Bekaert y Harvey, 1997), lo que hace atractivo probarlo en Chile.
+
+\textbf{Costos y liquidez.} Novy-Marx y Velikov (2016) cobran a cada operación el costo efectivo de transar (la distancia entre el precio transado y el punto medio, medio spread efectivo), en proporción a lo transado. Sin cotizaciones, Abdi y Ranaldo (2017) estiman el spread con los precios de cierre, máximo y mínimo diarios. La liquidez importa en los emergentes, medida con la proporción de retornos cero (Bekaert et al., 2007); es un riesgo sistemático valorado (Pástor y Stambaugh, 2003), y la iliquidez de Amihud (2002) se calcula con datos diarios públicos.
+
+\textbf{Inferencia.} Comparamos varias estrategias con 1/N, así que ajustamos por pruebas múltiples (Harvey et al., 2016; Holm, 1979) y somos escépticos de los backtests: la mayoría de las anomalías publicadas no se replica (Hou et al., 2020). La diferencia de Sharpe se prueba con el método de Ledoit y Wolf (2008).
+
+\section{Datos}
+\textbf{Cambio respecto de la inscripción.} Sin acceso a Bloomberg, todos los datos pasaron a fuentes públicas y el período quedó acotado a la era del S\&P/CLX IPSA; la pregunta y el método no cambiaron. El spread pasó de observado a estimado.
+
+\textbf{Universo sin sesgo de supervivencia.} Usamos el S\&P/CLX IPSA desde su relanzamiento (24-09-2018\cid{PAR.INICIO\_UNIVERSO}). La composición histórica se reconstruyó desde los anuncios de rebalanceo de S\&P Dow Jones Indices, la Bolsa de Santiago y la prensa: 20\cid{U05} fechas de revisión, cada una con su fuente en \texttt{datos/ipsa\_eventos.csv}. La cadena reconstruida coincide con la lista oficial más reciente de MSCI y con los conteos de miembros publicados en la prensa (controles [OK] de la sección 2 de la consola). En el período fueron miembros 36\cid{D12} acciones; Yahoo tiene datos de 33\cid{D01}. Faltan las deslistadas (SM-CHILE B, AESGENER, SECURITY\cid{D02}): en 48\cid{U02} de 93\cid{U06} meses falta al menos un miembro, que según la ponderación de la lista inicial pesaban hasta 5,3\,\%\cid{U04} del índice. El último cierre de mes con algún miembro sin datos es el 31-08-2022\cid{U03}; el subperíodo de la robustez R2 parte después.
+
+\textbf{Precios y retornos.} Yahoo Finance (sufijo \texttt{.SN}, paquete \texttt{yfinance}): apertura, máximo, mínimo, cierre, volumen y dividendos. Calculamos el retorno total $r_t=(P_t+D_t)/P_{t-1}-1$ en vez de usar \emph{Adj Close}, que ajusta mal algunos dividendos grandes; la correlación mediana entre ambos es 0,99998\cid{D05}, pero difieren en 85\cid{D06} días-acción. Limpieza: se eliminan 4\cid{D03} días sin mercado (cuando no transa el 90\,\%\cid{PAR.UMBRAL\_DIA\_SIN\_MERCADO} o más de las acciones), se anulan 611\cid{D07} retornos de LATAM durante su Capítulo 11 (aumento de capital sin ajustar en Yahoo) y los 5\cid{D08} retornos diarios extremos que quedan se verificaron como eventos reales. La muestra termina el 30-06-2026\cid{PAR.FIN\_MUESTRA} porque Yahoo congeló después los precios de Santiago (\texttt{qa\_calidad\_mensual.csv}). Calendario final: 2354 días, 2017-01-03 a 2026-06-30\cid{D04}.
+
+\textbf{Tasa libre de riesgo y referencia.} TPM diaria del Banco Central (Base de Datos Estadísticos): promedio 4,43\,\%\cid{D10} anual, rango 0,50 / 11,25\cid{D11}\,\% anual. Como referencia de mercado se usa el ETF It Now IPSA (\texttt{CFMITNIPSA.SN}).
+
+\begin{minipage}[t]{0.33\linewidth}\vspace{0pt}
+\centering\small
+\captionof{table}{Liquidez por año (S06).}\label{tab:liq}
+\begin{tabular}{lrr}
+\toprule
+Año & Spread AR & Ret. cero\\
+\midrule
+\anio{2018} & 0,50\,\% & 1,7\,\% \\
+\anio{2019} & 0,64\,\% & 3,9\,\% \\
+\anio{2020} & 0,78\,\% & 3,7\,\% \\
+\anio{2021} & 0,65\,\% & 2,8\,\% \\
+\anio{2022} & 0,84\,\% & 3,3\,\% \\
+\anio{2023} & 0,75\,\% & 2,9\,\% \\
+\anio{2024} & 0,65\,\% & 2,9\,\% \\
+\anio{2025} & 0,61\,\% & 3,2\,\% \\
+\anio{2026} & 0,88\,\% & 2,5\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\scriptsize \lineas{Línea de codigo/main.py que calcula cada columna: spread: línea 1371 (a partir de línea 740); retornos cero: línea 1373 (a partir de línea 813).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.64\linewidth}\vspace{0pt}
+\textbf{Liquidez.} Sin datos de bid y ask, el spread se estima con Abdi y Ranaldo (2017) (§4.5). El spread efectivo mediano de una acción-mes es 0,69\,\%\cid{S01} (medio spread 0,34\,\%\cid{S02}). En 31\,\%\cid{S03} de las acciones-mes la estimación es cero, porque la ecuación 10 lleva a cero las estimaciones negativas. La Tabla~\ref{tab:liq} da la mediana por año y la proporción promedio de retornos cero (Bekaert et al., 2007); la Figura~\ref{fig:spreads} muestra la serie mensual. El 98,5\,\%\cid{D09} de los días-acción sirve para estimar el spread (hay transacción y los precios OHLC son coherentes).
+\end{minipage}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{F4_spreads_AR.png}
+\caption{Spread de Abdi y Ranaldo por mes: mediana entre acciones y rango intercuartil (F4, función \texttt{spreads}).}\label{fig:spreads}
+\end{figure}
+
+\section{Método}
+\subsection{Calendario, universo y retornos}
+Se rebalancea al cierre del último día bursátil de cada mes, de 28-09-2018\cid{U07} a 29-05-2026\cid{U08} (93\cid{U06} rebalanceos), solo con información disponible ese día. El universo son los miembros del IPSA vigentes el día siguiente que tienen retorno en al menos el 90\,\%\cid{PAR.MIN\_COBERTURA\_VENTANA} de la ventana: en promedio 28,3 (26-30)\cid{C01} acciones (9\cid{C02} exclusiones por datos). La tasa diaria es $rf_t=\text{TPM}_t/(100\cdot D)$, con $D=$ 252\cid{PAR.DIAS\_ANIO} días por año.
+
+\subsection{Covarianza y carteras}
+La covarianza se estima con los últimos 252\cid{PAR.VENTANA} días: muestral ($\hat\Sigma$) y con encogimiento de Ledoit y Wolf (2004), $\Sigma^{*}=\delta_{LW}\,m\,I+(1-\delta_{LW})\hat\Sigma$, con $m=\operatorname{tr}(\hat\Sigma)/N$ (intensidad promedio 0,104\cid{C03}). Mínima varianza, paridad de riesgo y Markowitz usan ambas (sufijos \_M y \_LW); Tu y Zhou usa la muestral, para la que está derivada su fórmula:
+\begin{itemize}
+\item \textbf{1/N (EW):} $w_i=1/N$.
+\item \textbf{Mínima varianza (GMV):} $\min_w w'\Sigma w$ s.a. $\mathbf 1'w=1$, $w\ge 0$ (sin ventas cortas, como Chan et al. (1999)); se resuelve exacto por conjunto activo. Con cortos (GMVU) se usa la fórmula cerrada $\Sigma^{-1}\mathbf 1/\mathbf 1'\Sigma^{-1}\mathbf 1$ (robustez).
+\item \textbf{Paridad de riesgo (ERC):} cada acción aporta lo mismo al riesgo, $w_i(\Sigma w)_i=w'\Sigma w/N$ (Newton).
+\item \textbf{Markowitz (MV):} $w=\Sigma^{-1}\hat\mu/\gamma$ con $\gamma=$ 3\cid{PAR.GAMMA} y $\hat\mu$ la media del retorno en exceso; el resto $1-\mathbf 1'w$ va a la tasa libre de riesgo.
+\item \textbf{Tu y Zhou (TZ):} Proposición 2 de Tu y Zhou (2011), $w=(1-\delta)\,w_{EW}+\delta\,\bar w$, con $\bar w$ el Markowitz insesgado y $\delta$ que minimiza la pérdida esperada, usando el $\tilde\theta^2$ ajustado de Kan y Zhou (2007). Promedio de $\delta$ (mín-máx): 0,126 (0,033-0,514)\cid{C04}.
+\end{itemize}
+
+\subsection{Backtest y métricas}
+Entre rebalanceos los pesos derivan con los precios, $w_i\leftarrow w_i(1+r_i)/(1+r_p)$, con $r_p=\sum_i w_ir_i+(1-\sum_i w_i)\,rf$. La rotación de un rebalanceo es $\sum_i|w_i^{\text{nuevo}}-w_i^{\text{antes}}|$. Si en un día se pierde el capital completo (posible con apalancamiento) la estrategia quiebra y queda en cero. Sharpe anual $=\overline{(r-rf)}\cdot D/(s_{r-rf}\sqrt{D})$; también CAGR, volatilidad anual y máxima caída (MDD). Todas las estrategias corren en el mismo motor (función \texttt{simular}).
+
+\subsection{Escalamiento por volatilidad (versiones \_VM)}
+Siguiendo a Moreira y Muir (2017) y Daniel y Moskowitz (2016), cada cartera base se escala por $s_t=\min\{\sigma^2_{L,t}/\sigma^2_{C,t},\,\bar s\}$. Aquí $\sigma^2_{L,t}$ es la varianza de la cartera actual en la ventana de 252\cid{PAR.VENTANA} días, $\sigma^2_{C,t}$ la de los últimos 21\cid{PAR.VM\_VENTANA\_CORTA} días y $\bar s=$ 2\cid{PAR.VM\_TOPE} el tope. Se invierte $s_t\,w_t$ en acciones y el resto en la tasa libre de riesgo (deuda si $s_t>1$). A diferencia de Moreira y Muir, la constante se recalcula con datos hasta $t$, sin mirar el futuro. Exposición de 1/N escalada, promedio (mín-máx): 1,326 (0,130-2,000)\cid{C06}.
+
+\subsection{Costos de transacción y costo de equilibrio}
+El spread de cada acción-mes se estima con la ecuación 9 de Abdi y Ranaldo (2017), con $c_t=\ln P^{\text{cierre}}_t$ y $\eta_t=(\ln P^{\text{máx}}_t+\ln P^{\text{mín}}_t)/2$: $\hat s=\sqrt{\max\{4\,\overline{(c_t-\eta_t)(c_t-\eta_{t+1})},0\}}$ (versión \emph{monthly corrected}, ec. 10; la \emph{two-day corrected}, ec. 11, va en la sensibilidad). Se usan solo pares de días del mismo mes con transacción en ambos y al menos 12\cid{PAR.MIN\_PARES\_SPREAD} pares en el mes, en línea con el mínimo de días con transacción del artículo; si no, la mediana del mes (119\cid{S05} casos). Costo del rebalanceo: $C_t=\sum_i(\hat s_{i,t}/2)\,|\Delta w_{i,t}|$, medio spread por unidad transada como en Novy-Marx y Velikov (2016), descontado el primer día del mes. El \textbf{costo de equilibrio} $c^{*}$ es el costo plano por unidad transada (una vía, ambas carteras pagan) que iguala el Sharpe neto de la estrategia con el de 1/N; $k^{*}$ es el múltiplo de los costos estimados que los iguala. Se toma el primer cruce. Sensibilidad: costos fijos de 10, 25, 50, 100\cid{PAR.COSTOS\_FIJOS\_PB} pb.
+
+\subsection{Significancia}
+Para cada estrategia se prueba $H_0:\ SR_i=SR_{1/N}$ con los retornos diarios netos en exceso (Ledoit y Wolf, 2008): error estándar HAC (kernel QS y preblanqueo VAR(1)) y bootstrap circular por bloques studentizado, con bloques de 5\cid{PAR.BOOT\_BLOQUE} días, 4999\cid{PAR.BOOT\_REPS} remuestras y semilla 20261130\cid{PAR.SEMILLA}. DeMiguel et al. (2015) también usan bloques de ese largo y el p-valor de Ledoit y Wolf. Los p-valores del bootstrap se ajustan por Holm entre las 13\cid{P02} comparaciones (Holm, 1979; Harvey et al., 2016).
+
+\section{Resultados}
+\begin{table}[t]
+\centering\footnotesize
+\caption{Desempeño fuera de muestra (01-10-2018 a 30-06-2026). IDs: T1.\textit{estrategia}.\textit{columna} (bruto) y T2.\textit{estrategia}.\textit{columna} (neto de costos AR); fecha de quiebra: T1Q.\textit{estrategia}.}\label{tab:principal}
+\begin{tabular}{lrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Sharpe anual} & $\Delta$ Sharpe & CAGR & MDD & Rotación & Costo\\
+\cmidrule(lr){2-3}
+Estrategia & bruto & neto & neto vs 1/N & neto & neto & mensual & anual\\
+\midrule
+1/N & 0,325 & 0,309 & — & 9,2\,\% & 50\,\% & 0,06 & 0,3\,\% \\
+Mín. varianza (muestral) & 0,119 & 0,039 & −0,270 & 3,9\,\% & 48\,\% & 0,30 & 1,4\,\% \\
+Mín. varianza (LW) & 0,158 & 0,084 & −0,224 & 4,7\,\% & 47\,\% & 0,27 & 1,3\,\% \\
+Paridad de riesgo (muestral) & 0,323 & 0,302 & −0,006 & 9,0\,\% & 49\,\% & 0,08 & 0,4\,\% \\
+Paridad de riesgo (LW) & 0,324 & 0,304 & −0,005 & 9,1\,\% & 49\,\% & 0,08 & 0,4\,\% \\
+Markowitz (muestral) & \multicolumn{5}{c}{\emph{pierde todo el capital el 16-01-2019}} & 32,78 & 3,7\,\% \\
+Markowitz (LW) & \multicolumn{5}{c}{\emph{pierde todo el capital el 18-01-2019}} & 23,55 & 2,6\,\% \\
+Tu-Zhou (muestral) & 0,589 & 0,440 & 0,131 & 0,6\,\% & 95\,\% & 3,63 & 18,6\,\% \\
+\addlinespace[2pt]
+1/N escalada & 0,159 & 0,074 & −0,234 & 3,1\,\% & 63\,\% & 0,46 & 2,2\,\% \\
+Mín. varianza (muestral) escalada & 0,077 & −0,043 & −0,351 & 0,3\,\% & 62\,\% & 0,66 & 3,1\,\% \\
+Mín. varianza (LW) escalada & 0,108 & −0,012 & −0,321 & 1,4\,\% & 61\,\% & 0,62 & 2,9\,\% \\
+Paridad de riesgo (muestral) escalada & 0,207 & 0,118 & −0,191 & 4,5\,\% & 60\,\% & 0,47 & 2,3\,\% \\
+Paridad de riesgo (LW) escalada & 0,206 & 0,117 & −0,191 & 4,5\,\% & 60\,\% & 0,47 & 2,3\,\% \\
+Markowitz (muestral) escalada & \multicolumn{5}{c}{\emph{pierde todo el capital el 16-01-2019}} & 27,19 & 2,7\,\% \\
+Markowitz (LW) escalada & \multicolumn{5}{c}{\emph{pierde todo el capital el 18-01-2019}} & 15,89 & 1,6\,\% \\
+Tu-Zhou (muestral) escalada & 0,412 & 0,384 & 0,076 & −5,0\,\% & 99\,\% & 4,08 & 20,8\,\% \\
+\addlinespace[2pt]
+Mín. var. con cortos (muestral) & 0,091 & −0,068 & −0,377 & 1,6\,\% & 54\,\% & 0,57 & 3,0\,\% \\
+Mín. var. con cortos (LW) & 0,141 & 0,016 & −0,293 & 3,4\,\% & 50\,\% & 0,44 & 2,3\,\% \\
+ETF IPSA (referencia) & 0,092 & — & — & 4,5\,\% & 47\,\% & — & — \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\scriptsize Rotación: promedio de $\sum|\Delta w|$ desde el segundo rebalanceo. El ETF se muestra con su retorno de mercado (ya neto de los costos del fondo). \lineas{Línea de codigo/main.py que calcula cada columna: Sharpe bruto: línea 704; Sharpe neto: línea 704 (a partir de línea 677); Δ Sharpe: línea 1395; CAGR: línea 702 (a partir de línea 677); MDD: línea 705 (a partir de línea 677); rotación: línea 710 (a partir de línea 671); costo anual: línea 1393 (a partir de línea 761); quiebra: línea 701 (a partir de línea 678).}
+\end{table}
+
+\textbf{Sin costos (Tabla~\ref{tab:principal}).} 1/N logra un Sharpe de 0,325\cid{T1.EW.sharpe}, más que el ETF del IPSA (0,092\cid{T1.ETF\_IPSA.sharpe}). La mínima varianza cumple lo que promete en riesgo, con volatilidad de 18,1\,\%\cid{T1.GMV\_LW.vol} contra 19,8\,\%\cid{T1.EW.vol} de 1/N, como en Chan et al. (1999), pero rinde menos y su Sharpe cae a 0,158\cid{T1.GMV\_LW.sharpe}: el sesgo hacia acciones de bajo riesgo que motivan Ang et al. (2009) en mercados desarrollados no paga en este período del IPSA. La paridad de riesgo es casi idéntica a 1/N (0,324\cid{T1.ERC\_LW.sharpe}). Markowitz quiebra a los pocos meses (16-01-2019\cid{T1Q.MV\_M}): su exposición bruta promedio es 33,9 (71,0)\cid{C05} veces el capital (promedio y máximo), el síntoma de los pesos ruidosos que describen Brandt et al. (2009). Las 4\cid{O05} estrategias de Markowitz y sus versiones escaladas pierden todo. Tu y Zhou tiene el mayor Sharpe bruto (0,589\cid{T1.TZ\_M.sharpe}), pero con volatilidad de 132\,\%\cid{T1.TZ\_M.vol} y una caída máxima de 95\,\%\cid{T1.TZ\_M.mdd}.
+
+\textbf{Con costos.} El medio spread mediano es 0,34\,\%\cid{S02}. 1/N paga 0,31\,\%\cid{T2.EW.costo\_anual} al año; la mínima varianza (LW), 1,32\,\%\cid{T2.GMV\_LW.costo\_anual}; Tu y Zhou, 18,6\,\%\cid{T2.TZ\_M.costo\_anual}. Netos, 1/N queda en 0,309\cid{T2.EW.sharpe} y la paridad de riesgo (LW) en 0,304\cid{T2.ERC\_LW.sharpe} (diferencia −0,005\cid{T2.ERC\_LW.dif\_sharpe\_vs\_1N}). Solo superan a 1/N en Sharpe neto las dos versiones de Tu y Zhou (TZ\_M, TZ\_M\_VM\cid{O08}), y la muestral crece apenas 0,6\,\%\cid{T2.TZ\_M.cagr} al año contra 9,2\,\%\cid{T2.EW.cagr} de 1/N: el Sharpe usa la media aritmética, y con esa volatilidad la riqueza casi no crece. El escalamiento por volatilidad empeora todas las carteras: en 6\cid{O06} de 6\cid{O07} carteras base la versión escalada tiene menor Sharpe neto que la original (Figura~\ref{fig:riqueza}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{F1_riqueza_neta.png}
+\caption{Riqueza acumulada neta de costos (F1, función \texttt{riqueza}). Tu y Zhou no se grafica por su escala.}\label{fig:riqueza}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Costo de equilibrio y significancia frente a 1/N. IDs: T3.\textit{estrategia}.\textit{columna} y T4.\textit{estrategia}.\textit{columna}.}\label{tab:equilibrio}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& Costo AR & $c^{*}$ & & $\Delta$ Sharpe & Error & \multicolumn{3}{c}{p-valor}\\
+\cmidrule(lr){7-9}
+Estrategia & (pb) & (pb) & $k^{*}$ & neto anual & estándar & HAC & bootstrap & Holm\\
+\midrule
+Mín. varianza (muestral) & 35 & — & — & −0,270 & 0,170 & 0,11 & 0,11 & 1,00 \\
+Mín. varianza (LW) & 34 & — & — & −0,224 & 0,155 & 0,15 & 0,14 & 1,00 \\
+Paridad de riesgo (muestral) & 32 & — & — & −0,006 & 0,025 & 0,80 & 0,80 & 1,00 \\
+Paridad de riesgo (LW) & 32 & — & — & −0,005 & 0,025 & 0,84 & 0,84 & 1,00 \\
+Tu-Zhou (muestral) & 33 & 89 & 1,98 & 0,132 & 0,401 & 0,74 & 0,75 & 1,00 \\
+1/N escalada & 35 & — & — & −0,234 & 0,182 & 0,20 & 0,20 & 1,00 \\
+Mín. varianza (muestral) escalada & 34 & — & — & −0,351 & 0,237 & 0,14 & 0,14 & 1,00 \\
+Mín. varianza (LW) escalada & 35 & — & — & −0,321 & 0,233 & 0,17 & 0,17 & 1,00 \\
+Paridad de riesgo (muestral) escalada & 35 & — & — & −0,191 & 0,183 & 0,30 & 0,30 & 1,00 \\
+Paridad de riesgo (LW) escalada & 35 & — & — & −0,191 & 0,183 & 0,29 & 0,30 & 1,00 \\
+Tu-Zhou (muestral) escalada & 33 & 423 & 7,39 & 0,076 & 0,422 & 0,86 & 0,86 & 1,00 \\
+Mín. var. con cortos (muestral) & 34 & — & — & −0,377 & 0,253 & 0,14 & 0,14 & 1,00 \\
+Mín. var. con cortos (LW) & 33 & — & — & −0,293 & 0,214 & 0,17 & 0,17 & 1,00 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\scriptsize Costo AR: mediana del costo estimado por unidad transada. $c^{*}$ y $k^{*}$ vacíos (—): la estrategia no supera a 1/N ni sin costos. Las estrategias que quiebran no se prueban. \lineas{Línea de codigo/main.py que calcula cada columna: costo AR: línea 1423 (a partir de línea 1422); c*: línea 1423 (a partir de línea 803); k*: línea 803; Δ Sharpe: línea 1442 (a partir de línea 835); error estándar: línea 1442 (a partir de línea 876); p HAC: línea 877; p bootstrap: línea 902; p Holm: línea 911.}
+\end{table}
+
+\textbf{Costo de equilibrio (Tabla~\ref{tab:equilibrio}, Figura~\ref{fig:sharpecosto}).} Las únicas que superan a 1/N sin costos son las de Tu y Zhou. La versión muestral deja de hacerlo con un costo de 89\cid{T3.TZ\_M.c\_equilibrio\_pb} pb por unidad transada, contra un costo estimado de 33\cid{T3.TZ\_M.costo\_estimado\_pb} pb; dicho de otro modo, los costos tendrían que multiplicarse por 1,98\cid{T3.TZ\_M.k\_equilibrio}. El resto no supera a 1/N ni con costo cero, así que para ellas no existe costo de equilibrio: su desventaja no viene de los costos. El costo estimado de 1/N por unidad transada es 0,32\,\%\cid{B01}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{F2_sharpe_vs_costo.png}
+\caption{Sharpe neto según un costo plano por unidad transada (F2, función \texttt{sharpe\_vs\_costo}). El cruce con 1/N es el costo de equilibrio.}\label{fig:sharpecosto}
+\end{figure}
+
+\textbf{Significancia.} Ninguna diferencia es significativa. Los p-valores del bootstrap van de 0,11\cid{P03} a 0,86\cid{P04} sin ajuste, y con Holm el menor es 1,00\cid{P05}. Los errores estándar son grandes frente a las diferencias: con 1924\cid{O03} días, una diferencia de Sharpe de −0,22\cid{T4.GMV\_LW.dif\_sharpe\_anual} (mínima varianza LW) tiene un error de 0,15\cid{T4.GMV\_LW.error\_est\_anual}.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Robustez: diferencia de Sharpe neto contra 1/N cambiando un supuesto a la vez. IDs: T6.\textit{estrategia}.\textit{columna}.}\label{tab:robustez}
+\begin{tabular}{lrrrrr}
+\toprule
+Estrategia & Principal & R1: ventana 504 d & R2: desde 01-10-2022 & R4: tope 1 & R3: p (bloque 10)\\
+\midrule
+Mín. varianza (muestral) & −0,270 & −0,173 & −0,318 & — & 0,12 \\
+Mín. varianza (LW) & −0,224 & −0,140 & −0,249 & — & 0,15 \\
+Paridad de riesgo (muestral) & −0,006 & 0,004 & 0,032 & — & 0,80 \\
+Paridad de riesgo (LW) & −0,005 & 0,004 & 0,033 & — & 0,84 \\
+Tu-Zhou (muestral) & 0,131 & 0,184 & −0,704 & — & 0,75 \\
+1/N escalada & −0,234 & −0,070 & −0,251 & −0,158 & 0,21 \\
+Mín. varianza (muestral) escalada & −0,351 & −0,202 & −0,312 & −0,341 & 0,14 \\
+Mín. varianza (LW) escalada & −0,321 & −0,174 & −0,278 & −0,320 & 0,17 \\
+Paridad de riesgo (muestral) escalada & −0,191 & −0,053 & −0,180 & −0,155 & 0,30 \\
+Paridad de riesgo (LW) escalada & −0,191 & −0,053 & −0,181 & −0,154 & 0,30 \\
+Tu-Zhou (muestral) escalada & 0,076 & 0,172 & −0,788 & 0,097 & 0,86 \\
+Mín. var. con cortos (muestral) & −0,377 & −0,201 & −0,419 & — & 0,14 \\
+Mín. var. con cortos (LW) & −0,293 & −0,156 & −0,279 & — & 0,17 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\scriptsize R4 solo aplica a las versiones escaladas. — : no aplica. \lineas{Línea de codigo/main.py que calcula cada columna: principal: línea 1395; R1: línea 973 (a partir de línea 963); R2: línea 979 (a partir de línea 963); R4: línea 983 (a partir de línea 963); R3: línea 989 (a partir de línea 902).}
+\end{table}
+
+\textbf{Robustez (Tabla~\ref{tab:robustez}).}
+\begin{itemize}
+\item \textbf{R1, ventana de 504\cid{PAR.ROB\_VENTANA\_LARGA} días} (primer rebalanceo 31-01-2019\cid{R05}, 89\cid{R06} rebalanceos): Markowitz igual quiebra (MV\_M (2020-04-14), MV\_LW (2020-04-14), MV\_M\_VM (2019-04-10), MV\_LW\_VM (2019-04-15)\cid{R01}). Duplicar la historia no resuelve el problema de estimar $\mu$ (Campbell y Thompson, 2008).
+\item \textbf{R2, desde 01-10-2022\cid{PAR.ROB\_INICIO\_SUBPERIODO}} (925\cid{R07} días, sin miembros faltantes): la paridad de riesgo queda en 0,033\cid{T6.ERC\_LW.R2\_desde\_2022\_10} contra 1/N, y Tu y Zhou se da vuelta a −0,704\cid{T6.TZ\_M.R2\_desde\_2022\_10}. Su ventaja en la muestra principal no es estable.
+\item \textbf{R3, bloques de 10\cid{PAR.ROB\_BOOT\_BLOQUE} días}: 0\cid{R04} estrategias con p menor que 5\,\%\cid{PAR.ALFA}, incluso sin ajustar.
+\item \textbf{R4, escalamiento sin apalancamiento} (tope 1\cid{PAR.ROB\_VM\_TOPE}): 1/N escalada sigue perdiendo (−0,158\cid{T6.EW\_VM.R4\_vm\_sin\_apalancar}).
+\item Estrategias con Sharpe neto mayor que 1/N: 2\cid{R08} en la muestra principal, 4\cid{R09} en R1, 2\cid{R10} en R2 y 1\cid{R11} en R4; ninguna es significativa.
+\item \textbf{Otros costos} (T5): con la versión \emph{two-day} del spread, 1/N queda en 0,304\cid{T5.EW.AR\_dos\_dias}; con el costo fijo más alto de la lista, 1/N queda en 0,281\cid{T5.EW.fijo\_100pb} y la paridad de riesgo (LW) en 0,267\cid{T5.ERC\_LW.fijo\_100pb}.
+\end{itemize}
+
+\section{Aporte propio}
+Respecto de la literatura citada, que estudia EE. UU., mercados desarrollados o índices de países emergentes, el proyecto agrega:
+\begin{enumerate}
+\item El análisis se hace en las acciones de un mercado emergente pequeño y poco líquido (IPSA); los emergentes se comportan distinto de los desarrollados (Harvey, 1995).
+\item La composición histórica del índice está reconstruida con fuentes públicas citadas, evento por evento, y la cobertura sin datos está medida.
+\item Los costos usan spreads estimados con datos públicos de cada acción y cada mes, no un supuesto fijo.
+\item El resultado se resume en el costo de equilibrio de cada estrategia frente a 1/N.
+\item Un código abierto regenera, en otro computador y con un comando, cada cifra de este informe con su identificador.
+\end{enumerate}
+También es aporte el resultado negativo: en este mercado la diversificación ingenua no se deja superar.
+
+\section{Validación: cómo comprobamos las cifras}
+Como la mayoría de los backtests publicados no se replica (Hou et al., 2020), todas las pruebas corren dentro de \texttt{python codigo/main.py} (sección 10 de la consola) y todas terminan en [OK] en la consola. V10 contrasta el spread estimado con la iliquidez de Amihud (2002), calculada por año como en el artículo.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.50\linewidth}r>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+ID & Qué se comprueba (texto que imprime el código) & Resultado & Línea que lo calcula\\
+\midrule
+V01 & \desccsv{Ledoit-Wolf propio vs sklearn, diferencia máxima} & $<10^{-12}$ & \lineas{línea 1087} \\
+V02 & \desccsv{GMV solo largos: violación relativa máxima de KKT en 186 matrices} & $<10^{-12}$ & \lineas{línea 1102} \\
+V03 & \desccsv{GMV con cortos (fórmula cerrada): Σw = 1 y Σw igual en todos los activos} & $<10^{-12}$ & \lineas{línea 1107} \\
+V04 & \desccsv{ERC: dispersión relativa de las contribuciones al riesgo} & $<10^{-12}$ & \lineas{línea 1123} \\
+V05 & \desccsv{GMV tiene la menor varianza dentro de la ventana} & 0,0286 & \lineas{línea 1132 (a partir de línea 1130)} \\
+V06 & \desccsv{Tu-Zhou: $\delta$ en [0,1] y T > N+4} & 0,2072 & \lineas{línea 564} \\
+V07 & \desccsv{Motor vs implementación independiente (1/N), diferencia máxima diaria} & $<10^{-12}$ & \lineas{línea 1161} \\
+V08 & \desccsv{Sin mirar el futuro: pesos hasta 2022-07-29 con otro futuro, diferencia máxima} & $<10^{-12}$ & \lineas{línea 1177} \\
+V09 & \desccsv{Caso a mano (deriva y rotación)} & 0,1000 & \lineas{línea 1187} \\
+V10 & \desccsv{Spearman promedio (por año, entre acciones) spread AR vs iliquidez de Amihud} & 0,1373 & \lineas{línea 1213 (a partir de línea 1212)} \\
+V11 & \desccsv{Costos: motor con costos vs serie bruta menos costos, diferencia máxima} & $<10^{-12}$ & \lineas{línea 1218} \\
+V12 & \desccsv{En c* los Sharpe netos coinciden: diferencia máxima (2 estrategias)} & $7,1\times 10^{-10}$ & \lineas{línea 1226} \\
+V13 & \desccsv{Test HAC: tasa de rechazo con H0 verdadera (300 simulaciones, T=1924)} & 0,0667 & \lineas{línea 1234} \\
+V14 & \desccsv{Error estándar HAC / iid (Jobson-Korkie-Memmel), ERC\_LW vs 1/N bruto} & 0,9624 & \lineas{línea 1241} \\
+V15 & \desccsv{Abdi-Ranaldo, caso a mano (spread verdadero $\approx$ 2 \%)} & 0,0200 & \lineas{línea 1249} \\
+V16 & \desccsv{Núcleo de robustez con parámetros principales = T2 (Sharpe neto), diferencia máxima} & $<10^{-12}$ & \lineas{línea 1256} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Replicación en otro computador.} Corrimos el proyecto en tres entornos con versiones distintas de Python, pandas y numpy, uno de ellos un clon limpio del repositorio con un entorno recién instalado desde \texttt{requirements.txt}. \texttt{codigo/comparar\_corridas.py} compara las cifras una por una y deja el resultado en \texttt{resultados/verificaciones/}: coinciden todas, salvo diferencias de redondeo de máquina, y este informe sale idéntico. La primera comparación encontró una diferencia real: \texttt{stack()} trata distinto los datos faltantes según la versión de pandas. Se corrigió. La composición del índice se contrasta automáticamente con la lista oficial de MSCI y con conteos de prensa (sección 2 de la consola); los retornos extremos se contrastaron con eventos conocidos (\texttt{qa\_retornos\_extremos.csv}); cada referencia se verificó en Crossref (DOI) y en su PDF (página en \texttt{referencias\_E2.csv}). El uso de IA y lo que el grupo verificó están en \texttt{bitacora\_ia.md}.
+
+\section{Conclusiones y ficha de riesgo}
+En las acciones del IPSA, entre 01-10-2018\cid{O01} y 30-06-2026\cid{O02}, ninguna estrategia basada en riesgo supera a 1/N con significancia estadística después de costos. La paridad de riesgo la iguala, la mínima varianza baja la volatilidad pero también el retorno, y el escalamiento por volatilidad la empeora. Las carteras que estiman retornos esperados son frágiles: Markowitz quiebra y la ventaja de Tu y Zhou desaparece en el subperíodo reciente. Al elegir acciones, como anticipan Platanakis et al. (2021), y con una muestra de este largo, la diversificación ingenua es una vara difícil de superar.
+
+\textbf{Ficha de riesgo del modelo.}
+\begin{itemize}
+\item \textbf{Propósito:} comparar reglas de asignación en el IPSA. No es una recomendación de inversión.
+\item \textbf{Datos:} públicos (Yahoo, BCCh, anuncios de S\&P DJI), con fallas documentadas (Adj Close, LATAM, precios congelados).
+\item \textbf{Supuestos:} se transa al cierre; el costo es el medio spread estimado, sin impacto en precio ni impuestos; rebalanceo mensual.
+\item \textbf{Validación:} §7.
+\item \textbf{Limitaciones:} muestra corta (poca potencia del test); el spread es estimado, no observado; no se modela el riesgo de liquidez (Pástor y Stambaugh, 2003); sesgo de supervivencia residual hasta 31-08-2022\cid{U03}.
+\item \textbf{Alarmas:} si Yahoo vuelve a congelar precios (\texttt{qa\_calidad\_mensual.csv}) o cambia el ajuste de dividendos, revisar las secciones 1 y 5 de la consola.
+\item \textbf{Responsables:} el grupo (\texttt{contribuciones.md}).
+\item \textbf{Uso de IA:} declarado y verificado en \texttt{bitacora\_ia.md}.
+\end{itemize}
+
+\section*{Referencias}
+\subsection*{Referencias registradas por el grupo (las 15 de referencias\_E2.csv)}
+\begin{refs}
+\item Abdi, F., \& Ranaldo, A. (2017). A simple estimation of bid-ask spreads from daily close, high, and low prices. The Review of Financial Studies, 30(12), 4437–4480. \url{https://doi.org/10.1093/rfs/hhx084}
+\item Amihud, Y. (2002). Illiquidity and stock returns: Cross-section and time-series effects. Journal of Financial Markets, 5(1), 31–56. \url{https://doi.org/10.1016/S1386-4181(01)00024-6}
+\item Ang, A., Hodrick, R. J., Xing, Y., \& Zhang, X. (2009). High idiosyncratic volatility and low returns: International and further U.S. evidence. Journal of Financial Economics, 91(1), 1–23. \url{https://doi.org/10.1016/j.jfineco.2007.12.005}
+\item Bekaert, G., \& Harvey, C. R. (1997). Emerging equity market volatility. Journal of Financial Economics, 43(1), 29–77. \url{https://doi.org/10.1016/S0304-405X(96)00889-6}
+\item Bekaert, G., Harvey, C. R., \& Lundblad, C. (2007). Liquidity and expected returns: Lessons from emerging markets. The Review of Financial Studies, 20(6), 1783–1831. \url{https://doi.org/10.1093/rfs/hhm030}
+\item Brandt, M. W., Santa-Clara, P., \& Valkanov, R. (2009). Parametric portfolio policies: Exploiting characteristics in the cross-section of equity returns. The Review of Financial Studies, 22(9), 3411–3447. \url{https://doi.org/10.1093/rfs/hhp003}
+\item Campbell, J. Y., \& Thompson, S. B. (2008). Predicting excess stock returns out of sample: Can anything beat the historical average? The Review of Financial Studies, 21(4), 1509–1531. \url{https://doi.org/10.1093/rfs/hhm055}
+\item Chan, L. K. C., Karceski, J., \& Lakonishok, J. (1999). On portfolio optimization: Forecasting covariances and choosing the risk model. The Review of Financial Studies, 12(5), 937–974. \url{https://doi.org/10.1093/rfs/12.5.937}
+\item Daniel, K., \& Moskowitz, T. J. (2016). Momentum crashes. Journal of Financial Economics, 122(2), 221–247. \url{https://doi.org/10.1016/j.jfineco.2015.12.002}
+\item DeMiguel, V., Martín-Utrera, A., \& Nogales, F. J. (2015). Parameter uncertainty in multiperiod portfolio optimization with transaction costs. Journal of Financial and Quantitative Analysis, 50(6), 1443–1471. \url{https://doi.org/10.1017/S002210901500054X}
+\item Harvey, C. R. (1995). Predictable risk and returns in emerging markets. The Review of Financial Studies, 8(3), 773–816. \url{https://doi.org/10.1093/rfs/8.3.773}
+\item Harvey, C. R., Liu, Y., \& Zhu, H. (2016). … and the cross-section of expected returns. The Review of Financial Studies, 29(1), 5–68. \url{https://doi.org/10.1093/rfs/hhv059}
+\item Hou, K., Xue, C., \& Zhang, L. (2020). Replicating anomalies. The Review of Financial Studies, 33(5), 2019–2133. \url{https://doi.org/10.1093/rfs/hhy131}
+\item Pástor, Ľ., \& Stambaugh, R. F. (2003). Liquidity risk and expected stock returns. Journal of Political Economy, 111(3), 642–685. \url{https://doi.org/10.1086/374184}
+\item Platanakis, E., Sutcliffe, C., \& Ye, X. (2021). Horses for courses: Mean-variance for asset allocation and 1/N for stock selection. European Journal of Operational Research, 288(1), 302–317. \url{https://doi.org/10.1016/j.ejor.2020.05.043}
+\end{refs}
+\subsection*{Fuentes de los métodos implementados (no registradas; no cuentan entre las 15)}
+\begin{refs}
+\item DeMiguel, V., Garlappi, L., \& Uppal, R. (2009). Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? The Review of Financial Studies, 22(5), 1915–1953. \url{https://doi.org/10.1093/rfs/hhm075}
+\item Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65–70. \url{https://www.jstor.org/stable/4615733}
+\item Kan, R., \& Zhou, G. (2007). Optimal portfolio choice with parameter uncertainty. Journal of Financial and Quantitative Analysis, 42(3), 621–656. \url{https://doi.org/10.1017/S0022109000004129}
+\item Ledoit, O., \& Wolf, M. (2004). A well-conditioned estimator for large-dimensional covariance matrices. Journal of Multivariate Analysis, 88(2), 365–411. \url{https://doi.org/10.1016/S0047-259X(03)00096-4}
+\item Ledoit, O., \& Wolf, M. (2008). Robust performance hypothesis testing with the Sharpe ratio. Journal of Empirical Finance, 15(5), 850–859. \url{https://doi.org/10.1016/j.jempfin.2008.03.002}
+\item Moreira, A., \& Muir, T. (2017). Volatility-managed portfolios. The Journal of Finance, 72(4), 1611–1644. \url{https://doi.org/10.1111/jofi.12513}
+\item Novy-Marx, R., \& Velikov, M. (2016). A taxonomy of anomalies and their trading costs. The Review of Financial Studies, 29(1), 104–147. \url{https://doi.org/10.1093/rfs/hhv063}
+\item Tu, J., \& Zhou, G. (2011). Markowitz meets Talmud: A combination of sophisticated and naive diversification strategies. Journal of Financial Economics, 99(1), 204–215. \url{https://doi.org/10.1016/j.jfineco.2010.08.013}
+\end{refs}
+\end{document}

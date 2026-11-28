@@ -1,0 +1,6 @@
+Entorno de esta comparación: Python 3.13.18, pandas 3.1.1, numpy 2.5.5, Linux
+A: resultados/cifras_informe.csv del repositorio (entorno de Claude: Python 3.13, pandas 3.0.5)  (627 cifras)
+B: resultados/cifras_informe.csv del clon limpio (venv nuevo: pandas 3.1.1, numpy 2.5.5)  (627 cifras)
+Cifras comparadas: 627; iguales (tolerancia relativa 1e-10): 627; distintas: 0
+  idénticas bit a bit: 300; mayor diferencia relativa en las demás (sin contar residuos < 1e-8): 6.7e-13
+[OK] Las dos corridas producen las mismas cifras.

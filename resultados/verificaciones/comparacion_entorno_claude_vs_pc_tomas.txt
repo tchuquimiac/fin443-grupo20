@@ -1,0 +1,6 @@
+Entorno de esta comparación: Python 3.10.12, pandas 2.3.3, numpy 2.2.6, Linux 6.8.0-149-generic
+A: ../planificacion/cifras_entorno_claude_pandas3.csv  (627 cifras)
+B: resultados/cifras_informe.csv  (627 cifras)
+Cifras comparadas: 627; iguales (tolerancia relativa 1e-10): 627; distintas: 0
+  idénticas bit a bit: 553; mayor diferencia relativa en las demás (sin contar residuos < 1e-8): 9.3e-14
+[OK] Las dos corridas producen las mismas cifras.

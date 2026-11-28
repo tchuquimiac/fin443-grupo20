@@ -1,0 +1,628 @@
+id,descripcion,valor,unidad,calculado_en,a_partir_de
+PAR.INICIO_UNIVERSO,Parámetro (PARTE 0),2018-09-24,,línea 40,
+PAR.FIN_MUESTRA,Parámetro (PARTE 0),2026-06-30,,línea 48,
+PAR.UMBRAL_DIA_SIN_MERCADO,Parámetro (PARTE 0),0.9,,línea 49,
+PAR.DIAS_ANIO,Parámetro (PARTE 0),252,,línea 50,
+PAR.VENTANA,Parámetro (PARTE 0),252,,línea 55,
+PAR.MIN_COBERTURA_VENTANA,Parámetro (PARTE 0),0.9,,línea 56,
+PAR.GAMMA,Parámetro (PARTE 0),3.0,,línea 57,
+PAR.GMV_SOLO_LARGOS,Parámetro (PARTE 0),True,,línea 58,
+PAR.VM_VENTANA_CORTA,Parámetro (PARTE 0),21,,línea 59,
+PAR.VM_TOPE,Parámetro (PARTE 0),2.0,,línea 60,
+PAR.EXCLUIR_NEMOS,Parámetro (PARTE 0),[],,línea 41,
+PAR.MIN_PARES_SPREAD,Parámetro (PARTE 0),12,,línea 63,
+PAR.COSTOS_FIJOS_PB,Parámetro (PARTE 0),"[10, 25, 50, 100]",,línea 64,
+PAR.BOOT_BLOQUE,Parámetro (PARTE 0),5,,línea 65,
+PAR.BOOT_REPS,Parámetro (PARTE 0),4999,,línea 66,
+PAR.SEMILLA,Parámetro (PARTE 0),20261130,,línea 67,
+PAR.ALFA,Parámetro (PARTE 0),0.05,,línea 68,
+PAR.ROB_VENTANA_LARGA,Parámetro (PARTE 0),504,,línea 71,
+PAR.ROB_INICIO_SUBPERIODO,Parámetro (PARTE 0),2022-10-01,,línea 72,
+PAR.ROB_BOOT_BLOQUE,Parámetro (PARTE 0),10,,línea 73,
+PAR.ROB_VM_TOPE,Parámetro (PARTE 0),1.0,,línea 74,
+D01,Acciones del universo con datos en Yahoo,33,de 36,línea 264,
+D12,Acciones que fueron miembros del IPSA en el período (filas de tickers_yahoo.csv),36,,línea 263,
+D02,Acciones sin datos en Yahoo (deslistadas),"SM-CHILE B, AESGENER, SECURITY",,línea 266,
+D03,"Días eliminados por no haber mercado (>= 90 % sin transacción), hasta FIN_MUESTRA",4,días,línea 276,
+D04,Calendario limpio,"2354 días, 2017-01-03 a 2026-06-30",,línea 278,línea 274
+D05,Correlación mediana retorno reconstruido vs Adj Close,0.9999844372214367,,línea 286,línea 285
+D06,Días-acción con diferencia > 1 % entre ambos retornos,85,,línea 287,línea 285
+D07,"Retornos anulados de LTM entre 2020-05-26 y 2022-11-03 (Capítulo 11, aumento de capital sin ajustar)",611,días,línea 292,
+D08,Retornos diarios con |r| > 25 % después de limpiar,5,,línea 299,línea 298
+D09,Días-acción válidos para estimar spread (con transacción y OHLC coherente),0.9846864238756131,fracción,línea 307,
+D10,TPM promedio en la muestra,4.430649957519116,% anual,línea 316,línea 314
+D11,TPM mínima / máxima,0.50 / 11.25,% anual,línea 317,línea 314
+U01,Rebalanceos mensuales,93 (2018-09-28 a 2026-05-29),,línea 1309,línea 616
+U02,Meses con al menos un miembro del IPSA sin datos en Yahoo,48,de 93,línea 1310,línea 429
+U03,Último mes con algún miembro sin datos,2022-08-31,,línea 1311,línea 429
+U06,Número de rebalanceos,93,,línea 1312,línea 616
+U07,Primer rebalanceo,2018-09-28,,línea 1313,línea 616
+U08,Último rebalanceo,2026-05-29,,línea 1314,línea 616
+U04,Peso máximo en el índice (pesos de sep-2018) de los miembros sin datos,5.3,%,línea 1315,línea 430
+U05,Fechas de revisión del IPSA con fuente en ipsa_eventos.csv (incluye la lista inicial),20,,línea 1316,
+C01,Acciones por rebalanceo (promedio; mín-máx),28.3 (26-30),,línea 1324,línea 637
+C02,Miembros excluidos por datos insuficientes en la ventana (total de casos),9,,línea 1325,línea 637
+C03,Intensidad de encogimiento Ledoit-Wolf (promedio),0.1035706488952954,,línea 1326,línea 467
+C04,δ de Tu-Zhou (promedio; mín-máx),0.126 (0.033-0.514),,línea 1327,línea 564
+C05,Markowitz muestral: exposición bruta Σ|w| promedio (máx),33.9 (71.0),veces el capital,línea 1328,línea 638
+C06,Exposición del escalamiento s_t en 1/N (promedio; mín-máx),1.326 (0.130-2.000),,línea 1329,línea 586
+C07,Mínima varianza (LW): acciones con peso > 0 (promedio),16.27956989247312,,línea 1331,línea 1330
+O01,Primer día fuera de muestra,2018-10-01,,línea 1349,línea 684
+O02,Último día fuera de muestra,2026-06-30,,línea 1350,línea 684
+O03,Días fuera de muestra,1924,días,línea 1351,línea 684
+O04,Estrategias evaluadas (sin contar el ETF),18,,línea 1352,línea 605
+T1.EW.cagr,Desempeño bruto fuera de muestra | EW | cagr,0.09567117204905662,,línea 702,
+T1.EW.vol,Desempeño bruto fuera de muestra | EW | vol,0.1975692635383905,,línea 703,
+T1.EW.sharpe,Desempeño bruto fuera de muestra | EW | sharpe,0.3245417312100003,,línea 704,
+T1.EW.mdd,Desempeño bruto fuera de muestra | EW | mdd,0.49667760337388744,,línea 705,
+T1.EW.rotacion,Desempeño bruto fuera de muestra | EW | rotacion,0.06102362751697892,,línea 710,línea 671
+T1.GMV_M.cagr,Desempeño bruto fuera de muestra | GMV_M | cagr,0.0538656108674449,,línea 702,
+T1.GMV_M.vol,Desempeño bruto fuera de muestra | GMV_M | vol,0.1826260756591033,,línea 703,
+T1.GMV_M.sharpe,Desempeño bruto fuera de muestra | GMV_M | sharpe,0.11895730862049231,,línea 704,
+T1.GMV_M.mdd,Desempeño bruto fuera de muestra | GMV_M | mdd,0.4714683202396087,,línea 705,
+T1.GMV_M.rotacion,Desempeño bruto fuera de muestra | GMV_M | rotacion,0.2964467957519379,,línea 710,línea 671
+T1.GMV_LW.cagr,Desempeño bruto fuera de muestra | GMV_LW | cagr,0.06140357730085788,,línea 702,
+T1.GMV_LW.vol,Desempeño bruto fuera de muestra | GMV_LW | vol,0.18085823881093507,,línea 703,
+T1.GMV_LW.sharpe,Desempeño bruto fuera de muestra | GMV_LW | sharpe,0.15843913881905683,,línea 704,
+T1.GMV_LW.mdd,Desempeño bruto fuera de muestra | GMV_LW | mdd,0.46797308813115945,,línea 705,
+T1.GMV_LW.rotacion,Desempeño bruto fuera de muestra | GMV_LW | rotacion,0.2683852126564018,,línea 710,línea 671
+T1.ERC_M.cagr,Desempeño bruto fuera de muestra | ERC_M | cagr,0.0946876792749316,,línea 702,
+T1.ERC_M.vol,Desempeño bruto fuera de muestra | ERC_M | vol,0.19278759017367392,,línea 703,
+T1.ERC_M.sharpe,Desempeño bruto fuera de muestra | ERC_M | sharpe,0.32298672469273526,,línea 704,
+T1.ERC_M.mdd,Desempeño bruto fuera de muestra | ERC_M | mdd,0.49275303200959353,,línea 705,
+T1.ERC_M.rotacion,Desempeño bruto fuera de muestra | ERC_M | rotacion,0.08150333296948889,,línea 710,línea 671
+T1.ERC_LW.cagr,Desempeño bruto fuera de muestra | ERC_LW | cagr,0.09490903051303778,,línea 702,
+T1.ERC_LW.vol,Desempeño bruto fuera de muestra | ERC_LW | vol,0.19292943049718078,,línea 703,
+T1.ERC_LW.sharpe,Desempeño bruto fuera de muestra | ERC_LW | sharpe,0.323957827625415,,línea 704,
+T1.ERC_LW.mdd,Desempeño bruto fuera de muestra | ERC_LW | mdd,0.4930431479902292,,línea 705,
+T1.ERC_LW.rotacion,Desempeño bruto fuera de muestra | ERC_LW | rotacion,0.08013698897323862,,línea 710,línea 671
+T1.MV_M.cagr,Desempeño bruto fuera de muestra | MV_M | cagr,-1.0,,línea 702,
+T1.MV_M.vol,Desempeño bruto fuera de muestra | MV_M | vol,,,línea 703,
+T1.MV_M.sharpe,Desempeño bruto fuera de muestra | MV_M | sharpe,,,línea 704,
+T1.MV_M.mdd,Desempeño bruto fuera de muestra | MV_M | mdd,1.0,,línea 705,
+T1.MV_M.rotacion,Desempeño bruto fuera de muestra | MV_M | rotacion,32.77825224120051,,línea 710,línea 671
+T1.MV_LW.cagr,Desempeño bruto fuera de muestra | MV_LW | cagr,-1.0,,línea 702,
+T1.MV_LW.vol,Desempeño bruto fuera de muestra | MV_LW | vol,,,línea 703,
+T1.MV_LW.sharpe,Desempeño bruto fuera de muestra | MV_LW | sharpe,,,línea 704,
+T1.MV_LW.mdd,Desempeño bruto fuera de muestra | MV_LW | mdd,1.0,,línea 705,
+T1.MV_LW.rotacion,Desempeño bruto fuera de muestra | MV_LW | rotacion,23.55360135067738,,línea 710,línea 671
+T1.TZ_M.cagr,Desempeño bruto fuera de muestra | TZ_M | cagr,0.26477239136469466,,línea 702,
+T1.TZ_M.vol,Desempeño bruto fuera de muestra | TZ_M | vol,1.3247199078135588,,línea 703,
+T1.TZ_M.sharpe,Desempeño bruto fuera de muestra | TZ_M | sharpe,0.5889303872150131,,línea 704,
+T1.TZ_M.mdd,Desempeño bruto fuera de muestra | TZ_M | mdd,0.9506638923832332,,línea 705,
+T1.TZ_M.rotacion,Desempeño bruto fuera de muestra | TZ_M | rotacion,3.6319543058127466,,línea 710,línea 671
+T1.EW_VM.cagr,Desempeño bruto fuera de muestra | EW_VM | cagr,0.05477153169626736,,línea 702,
+T1.EW_VM.vol,Desempeño bruto fuera de muestra | EW_VM | vol,0.2696916791726435,,línea 703,
+T1.EW_VM.sharpe,Desempeño bruto fuera de muestra | EW_VM | sharpe,0.15880609073300825,,línea 704,
+T1.EW_VM.mdd,Desempeño bruto fuera de muestra | EW_VM | mdd,0.6208108733081297,,línea 705,
+T1.EW_VM.rotacion,Desempeño bruto fuera de muestra | EW_VM | rotacion,0.46389058852084153,,línea 710,línea 671
+T1.GMV_M_VM.cagr,Desempeño bruto fuera de muestra | GMV_M_VM | cagr,0.03434363292625919,,línea 702,
+T1.GMV_M_VM.vol,Desempeño bruto fuera de muestra | GMV_M_VM | vol,0.2581814912763014,,línea 703,
+T1.GMV_M_VM.sharpe,Desempeño bruto fuera de muestra | GMV_M_VM | sharpe,0.07742431266001018,,línea 704,
+T1.GMV_M_VM.mdd,Desempeño bruto fuera de muestra | GMV_M_VM | mdd,0.59446556017685,,línea 705,
+T1.GMV_M_VM.rotacion,Desempeño bruto fuera de muestra | GMV_M_VM | rotacion,0.6592271534475216,,línea 710,línea 671
+T1.GMV_LW_VM.cagr,Desempeño bruto fuera de muestra | GMV_LW_VM | cagr,0.04430866205653339,,línea 702,
+T1.GMV_LW_VM.vol,Desempeño bruto fuera de muestra | GMV_LW_VM | vol,0.24649945810909127,,línea 703,
+T1.GMV_LW_VM.sharpe,Desempeño bruto fuera de muestra | GMV_LW_VM | sharpe,0.10792755562717299,,línea 704,
+T1.GMV_LW_VM.mdd,Desempeño bruto fuera de muestra | GMV_LW_VM | mdd,0.5834736998305443,,línea 705,
+T1.GMV_LW_VM.rotacion,Desempeño bruto fuera de muestra | GMV_LW_VM | rotacion,0.6244356485810993,,línea 710,línea 671
+T1.ERC_M_VM.cagr,Desempeño bruto fuera de muestra | ERC_M_VM | cagr,0.06929463613394815,,línea 702,
+T1.ERC_M_VM.vol,Desempeño bruto fuera de muestra | ERC_M_VM | vol,0.25622686637544506,,línea 703,
+T1.ERC_M_VM.sharpe,Desempeño bruto fuera de muestra | ERC_M_VM | sharpe,0.20689264696262508,,línea 704,
+T1.ERC_M_VM.mdd,Desempeño bruto fuera de muestra | ERC_M_VM | mdd,0.5831905953960319,,línea 705,
+T1.ERC_M_VM.rotacion,Desempeño bruto fuera de muestra | ERC_M_VM | rotacion,0.47042555223602817,,línea 710,línea 671
+T1.ERC_LW_VM.cagr,Desempeño bruto fuera de muestra | ERC_LW_VM | cagr,0.06914925273930628,,línea 702,
+T1.ERC_LW_VM.vol,Desempeño bruto fuera de muestra | ERC_LW_VM | vol,0.2565802347055082,,línea 703,
+T1.ERC_LW_VM.sharpe,Desempeño bruto fuera de muestra | ERC_LW_VM | sharpe,0.20643843491429426,,línea 704,
+T1.ERC_LW_VM.mdd,Desempeño bruto fuera de muestra | ERC_LW_VM | mdd,0.5844084307509021,,línea 705,
+T1.ERC_LW_VM.rotacion,Desempeño bruto fuera de muestra | ERC_LW_VM | rotacion,0.47010928307906535,,línea 710,línea 671
+T1.MV_M_VM.cagr,Desempeño bruto fuera de muestra | MV_M_VM | cagr,-1.0,,línea 702,
+T1.MV_M_VM.vol,Desempeño bruto fuera de muestra | MV_M_VM | vol,,,línea 703,
+T1.MV_M_VM.sharpe,Desempeño bruto fuera de muestra | MV_M_VM | sharpe,,,línea 704,
+T1.MV_M_VM.mdd,Desempeño bruto fuera de muestra | MV_M_VM | mdd,1.0,,línea 705,
+T1.MV_M_VM.rotacion,Desempeño bruto fuera de muestra | MV_M_VM | rotacion,27.19223702088101,,línea 710,línea 671
+T1.MV_LW_VM.cagr,Desempeño bruto fuera de muestra | MV_LW_VM | cagr,-1.0,,línea 702,
+T1.MV_LW_VM.vol,Desempeño bruto fuera de muestra | MV_LW_VM | vol,,,línea 703,
+T1.MV_LW_VM.sharpe,Desempeño bruto fuera de muestra | MV_LW_VM | sharpe,,,línea 704,
+T1.MV_LW_VM.mdd,Desempeño bruto fuera de muestra | MV_LW_VM | mdd,1.0,,línea 705,
+T1.MV_LW_VM.rotacion,Desempeño bruto fuera de muestra | MV_LW_VM | rotacion,15.890824047343516,,línea 710,línea 671
+T1.TZ_M_VM.cagr,Desempeño bruto fuera de muestra | TZ_M_VM | cagr,0.24569423518288258,,línea 702,
+T1.TZ_M_VM.vol,Desempeño bruto fuera de muestra | TZ_M_VM | vol,7.798680662716365,,línea 703,
+T1.TZ_M_VM.sharpe,Desempeño bruto fuera de muestra | TZ_M_VM | sharpe,0.4116410157208154,,línea 704,
+T1.TZ_M_VM.mdd,Desempeño bruto fuera de muestra | TZ_M_VM | mdd,0.9927375732178891,,línea 705,
+T1.TZ_M_VM.rotacion,Desempeño bruto fuera de muestra | TZ_M_VM | rotacion,4.0838516365988315,,línea 710,línea 671
+T1.GMVU_M.cagr,Desempeño bruto fuera de muestra | GMVU_M | cagr,0.04757944561245009,,línea 702,
+T1.GMVU_M.vol,Desempeño bruto fuera de muestra | GMVU_M | vol,0.19241033942234434,,línea 703,
+T1.GMVU_M.sharpe,Desempeño bruto fuera de muestra | GMVU_M | sharpe,0.0905455762043294,,línea 704,
+T1.GMVU_M.mdd,Desempeño bruto fuera de muestra | GMVU_M | mdd,0.48986615161548686,,línea 705,
+T1.GMVU_M.rotacion,Desempeño bruto fuera de muestra | GMVU_M | rotacion,0.5660675034389545,,línea 710,línea 671
+T1.GMVU_LW.cagr,Desempeño bruto fuera de muestra | GMVU_LW | cagr,0.05792210833711575,,línea 702,
+T1.GMVU_LW.vol,Desempeño bruto fuera de muestra | GMVU_LW | vol,0.18640647692767634,,línea 703,
+T1.GMVU_LW.sharpe,Desempeño bruto fuera de muestra | GMVU_LW | sharpe,0.14105306090527753,,línea 704,
+T1.GMVU_LW.mdd,Desempeño bruto fuera de muestra | GMVU_LW | mdd,0.46237601046124344,,línea 705,
+T1.GMVU_LW.rotacion,Desempeño bruto fuera de muestra | GMVU_LW | rotacion,0.4371968328593036,,línea 710,línea 671
+T1.ETF_IPSA.cagr,Desempeño bruto fuera de muestra | ETF_IPSA | cagr,0.04506521039896172,,línea 702,
+T1.ETF_IPSA.vol,Desempeño bruto fuera de muestra | ETF_IPSA | vol,0.2159682949678152,,línea 703,
+T1.ETF_IPSA.sharpe,Desempeño bruto fuera de muestra | ETF_IPSA | sharpe,0.09197125487395272,,línea 704,
+T1.ETF_IPSA.mdd,Desempeño bruto fuera de muestra | ETF_IPSA | mdd,0.46662638431119396,,línea 705,
+T1.ETF_IPSA.rotacion,Desempeño bruto fuera de muestra | ETF_IPSA | rotacion,,,línea 710,línea 671
+T1Q.MV_M,MV_M pierde todo el capital (quiebra) el,2019-01-16,,línea 701,línea 678
+T1Q.MV_LW,MV_LW pierde todo el capital (quiebra) el,2019-01-18,,línea 701,línea 678
+T1Q.MV_M_VM,MV_M_VM pierde todo el capital (quiebra) el,2019-01-16,,línea 701,línea 678
+T1Q.MV_LW_VM,MV_LW_VM pierde todo el capital (quiebra) el,2019-01-18,,línea 701,línea 678
+O05,Estrategias que pierden todo el capital (quiebra),4,,línea 1357,línea 701
+S01,"Spread efectivo mediano (acción-mes, ec. 10 'monthly corrected')",0.006881369939149078,fracción del precio,línea 1366,línea 740
+S02,Medio spread mediano (costo por unidad transada),0.003440684969574539,fracción,línea 1367,línea 740
+S03,Acción-meses con spread estimado = 0 (estimación negativa llevada a 0),0.308300395256917,fracción,línea 1368,línea 740
+S04,"Spread mediano versión 'two-day corrected' (ec. 11, robustez)",0.008060287914195727,fracción,línea 1369,línea 742
+S05,Spreads reemplazados por la mediana del mes (menos de 12 pares válidos),119,acción-meses,línea 756,
+S06.2018.spread_mediano,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2018 | spread_mediano",0.005003271642040201,,línea 1371,línea 740
+S06.2018.prop_retornos_cero_promedio,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2018 | prop_retornos_cero_promedio",0.016564803969576204,,línea 1373,línea 813
+S06.2018.monto_mediano_MMCLP_yahoo,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2018 | monto_mediano_MMCLP_yahoo",1601.1714418226318,,línea 1375,línea 1374
+S06.2019.spread_mediano,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2019 | spread_mediano",0.006403429592831291,,línea 1371,línea 740
+S06.2019.prop_retornos_cero_promedio,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2019 | prop_retornos_cero_promedio",0.038767460180812445,,línea 1373,línea 813
+S06.2019.monto_mediano_MMCLP_yahoo,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2019 | monto_mediano_MMCLP_yahoo",190.6145669050598,,línea 1375,línea 1374
+S06.2020.spread_mediano,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2020 | spread_mediano",0.007767704242706298,,línea 1371,línea 740
+S06.2020.prop_retornos_cero_promedio,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2020 | prop_retornos_cero_promedio",0.0367155082092283,,línea 1373,línea 813
+S06.2020.monto_mediano_MMCLP_yahoo,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2020 | monto_mediano_MMCLP_yahoo",171.20772,,línea 1375,línea 1374
+S06.2021.spread_mediano,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2021 | spread_mediano",0.006462402539972604,,línea 1371,línea 740
+S06.2021.prop_retornos_cero_promedio,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2021 | prop_retornos_cero_promedio",0.02772008712905452,,línea 1373,línea 813
+S06.2021.monto_mediano_MMCLP_yahoo,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2021 | monto_mediano_MMCLP_yahoo",156.6973875332031,,línea 1375,línea 1374
+S06.2022.spread_mediano,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2022 | spread_mediano",0.008432353458373582,,línea 1371,línea 740
+S06.2022.prop_retornos_cero_promedio,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2022 | prop_retornos_cero_promedio",0.032801371876386175,,línea 1373,línea 813
+S06.2022.monto_mediano_MMCLP_yahoo,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2022 | monto_mediano_MMCLP_yahoo",99.41764,,línea 1375,línea 1374
+S06.2023.spread_mediano,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2023 | spread_mediano",0.007548386434721084,,línea 1371,línea 740
+S06.2023.prop_retornos_cero_promedio,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2023 | prop_retornos_cero_promedio",0.02860274563519831,,línea 1373,línea 813
+S06.2023.monto_mediano_MMCLP_yahoo,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2023 | monto_mediano_MMCLP_yahoo",115.316894,,línea 1375,línea 1374
+S06.2024.spread_mediano,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2024 | spread_mediano",0.006545392675279503,,línea 1371,línea 740
+S06.2024.prop_retornos_cero_promedio,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2024 | prop_retornos_cero_promedio",0.029155869088085998,,línea 1373,línea 813
+S06.2024.monto_mediano_MMCLP_yahoo,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2024 | monto_mediano_MMCLP_yahoo",319.222080664568,,línea 1375,línea 1374
+S06.2025.spread_mediano,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2025 | spread_mediano",0.00612518455080038,,línea 1371,línea 740
+S06.2025.prop_retornos_cero_promedio,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2025 | prop_retornos_cero_promedio",0.032274585683676596,,línea 1373,línea 813
+S06.2025.monto_mediano_MMCLP_yahoo,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2025 | monto_mediano_MMCLP_yahoo",1996.98977,,línea 1375,línea 1374
+S06.2026.spread_mediano,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2026 | spread_mediano",0.0087670992041456,,línea 1371,línea 740
+S06.2026.prop_retornos_cero_promedio,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2026 | prop_retornos_cero_promedio",0.024631712430755497,,línea 1373,línea 813
+S06.2026.monto_mediano_MMCLP_yahoo,"Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP) | 2026 | monto_mediano_MMCLP_yahoo",2198.4316080648327,,línea 1375,línea 1374
+T2.EW.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW | cagr,0.09228295373602613,,línea 702,línea 677
+T2.EW.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW | vol,0.1975900368495111,,línea 703,línea 677
+T2.EW.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW | sharpe,0.30861809319201455,,línea 704,línea 677
+T2.EW.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW | mdd,0.49767919740508604,,línea 705,línea 677
+T2.EW.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW | costo_anual,0.003094032075260508,,línea 1393,línea 761
+T2.EW.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW | dif_sharpe_vs_1N,0.0,,línea 1395,
+T2.GMV_M.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M | cagr,0.038798376785009525,,línea 702,línea 677
+T2.GMV_M.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M | vol,0.18281469405167491,,línea 703,línea 677
+T2.GMV_M.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M | sharpe,0.039076235649063915,,línea 704,línea 677
+T2.GMV_M.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M | mdd,0.4769729636557025,,línea 705,línea 677
+T2.GMV_M.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M | costo_anual,0.014368165700032218,,línea 1393,línea 761
+T2.GMV_M.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M | dif_sharpe_vs_1N,-0.2695418575429506,,línea 1395,
+T2.GMV_LW.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW | cagr,0.04746707189172095,,línea 702,línea 677
+T2.GMV_LW.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW | vol,0.18106795617767993,,línea 703,línea 677
+T2.GMV_LW.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW | sharpe,0.08437577594737974,,línea 704,línea 677
+T2.GMV_LW.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW | mdd,0.4728279569620001,,línea 705,línea 677
+T2.GMV_LW.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW | costo_anual,0.013181801685768222,,línea 1393,línea 761
+T2.GMV_LW.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW | dif_sharpe_vs_1N,-0.2242423172446348,,línea 1395,
+T2.ERC_M.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M | cagr,0.09040885394284648,,línea 702,línea 677
+T2.ERC_M.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M | vol,0.19281863591540402,,línea 703,línea 677
+T2.ERC_M.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M | sharpe,0.3023485651494506,,línea 704,línea 677
+T2.ERC_M.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M | mdd,0.494669275123799,,línea 705,línea 677
+T2.ERC_M.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M | costo_anual,0.003911670753817142,,línea 1393,línea 761
+T2.ERC_M.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M | dif_sharpe_vs_1N,-0.0062695280425639766,,línea 1395,
+T2.ERC_LW.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW | cagr,0.09069746848077931,,línea 702,línea 677
+T2.ERC_LW.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW | vol,0.19295947301482663,,línea 703,línea 677
+T2.ERC_LW.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW | sharpe,0.3036638858084122,,línea 704,línea 677
+T2.ERC_LW.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW | mdd,0.49489216427162586,,línea 705,línea 677
+T2.ERC_LW.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW | costo_anual,0.0038493740615113355,,línea 1393,línea 761
+T2.ERC_LW.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW | dif_sharpe_vs_1N,-0.00495420738360236,,línea 1395,
+T2.MV_M.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M | cagr,-1.0,,línea 702,línea 677
+T2.MV_M.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M | vol,,,línea 703,línea 677
+T2.MV_M.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M | sharpe,,,línea 704,línea 677
+T2.MV_M.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M | mdd,1.0,,línea 705,línea 677
+T2.MV_M.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M | costo_anual,0.03712877128435994,,línea 1393,línea 761
+T2.MV_M.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M | dif_sharpe_vs_1N,,,línea 1395,
+T2.MV_LW.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW | cagr,-1.0,,línea 702,línea 677
+T2.MV_LW.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW | vol,,,línea 703,línea 677
+T2.MV_LW.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW | sharpe,,,línea 704,línea 677
+T2.MV_LW.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW | mdd,1.0,,línea 705,línea 677
+T2.MV_LW.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW | costo_anual,0.025647709131228123,,línea 1393,línea 761
+T2.MV_LW.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW | dif_sharpe_vs_1N,,,línea 1395,
+T2.TZ_M.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M | cagr,0.005809692287587431,,línea 702,línea 677
+T2.TZ_M.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M | vol,1.3430052739166272,,línea 703,línea 677
+T2.TZ_M.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M | sharpe,0.44009373607470875,,línea 704,línea 677
+T2.TZ_M.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M | mdd,0.9506638923832332,,línea 705,línea 677
+T2.TZ_M.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M | costo_anual,0.18642521803752574,,línea 1393,línea 761
+T2.TZ_M.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M | dif_sharpe_vs_1N,0.1314756428826942,,línea 1395,
+T2.EW_VM.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW_VM | cagr,0.03136034981052549,,línea 702,línea 677
+T2.EW_VM.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW_VM | vol,0.2698926870946673,,línea 703,línea 677
+T2.EW_VM.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW_VM | sharpe,0.07449240591738461,,línea 704,línea 677
+T2.EW_VM.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW_VM | mdd,0.6284706255200518,,línea 705,línea 677
+T2.EW_VM.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW_VM | costo_anual,0.02239446915930317,,línea 1393,línea 761
+T2.EW_VM.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | EW_VM | dif_sharpe_vs_1N,-0.23412568727462996,,línea 1395,
+T2.GMV_M_VM.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M_VM | cagr,0.0031130838042541242,,línea 702,línea 677
+T2.GMV_M_VM.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M_VM | vol,0.25846431232883327,,línea 703,línea 677
+T2.GMV_M_VM.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M_VM | sharpe,-0.042737530448855164,,línea 704,línea 677
+T2.GMV_M_VM.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M_VM | mdd,0.6218105235648103,,línea 705,línea 677
+T2.GMV_M_VM.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M_VM | costo_anual,0.03058574204223728,,línea 1393,línea 761
+T2.GMV_M_VM.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_M_VM | dif_sharpe_vs_1N,-0.3513556236408697,,línea 1395,
+T2.GMV_LW_VM.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW_VM | cagr,0.014183942262433247,,línea 702,línea 677
+T2.GMV_LW_VM.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW_VM | vol,0.2468224164607567,,línea 703,línea 677
+T2.GMV_LW_VM.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW_VM | sharpe,-0.012231031818563812,,línea 704,línea 677
+T2.GMV_LW_VM.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW_VM | mdd,0.6096627274861701,,línea 705,línea 677
+T2.GMV_LW_VM.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW_VM | costo_anual,0.029192408608167617,,línea 1393,línea 761
+T2.GMV_LW_VM.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMV_LW_VM | dif_sharpe_vs_1N,-0.3208491250105784,,línea 1395,
+T2.ERC_M_VM.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M_VM | cagr,0.04542580890537562,,línea 702,línea 677
+T2.ERC_M_VM.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M_VM | vol,0.2564323422050773,,línea 703,línea 677
+T2.ERC_M_VM.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M_VM | sharpe,0.1175876159757122,,línea 704,línea 677
+T2.ERC_M_VM.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M_VM | mdd,0.6008447203674905,,línea 705,línea 677
+T2.ERC_M_VM.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M_VM | costo_anual,0.022526641274599708,,línea 1393,línea 761
+T2.ERC_M_VM.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_M_VM | dif_sharpe_vs_1N,-0.19103047721630234,,línea 1395,
+T2.ERC_LW_VM.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW_VM | cagr,0.04529162383734375,,línea 702,línea 677
+T2.ERC_LW_VM.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW_VM | vol,0.2567858582314451,,línea 703,línea 677
+T2.ERC_LW_VM.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW_VM | sharpe,0.11728713470758312,,línea 704,línea 677
+T2.ERC_LW_VM.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW_VM | mdd,0.6016506360997942,,línea 705,línea 677
+T2.ERC_LW_VM.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW_VM | costo_anual,0.022518914726043383,,línea 1393,línea 761
+T2.ERC_LW_VM.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | ERC_LW_VM | dif_sharpe_vs_1N,-0.19133095848443143,,línea 1395,
+T2.MV_M_VM.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M_VM | cagr,-1.0,,línea 702,línea 677
+T2.MV_M_VM.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M_VM | vol,,,línea 703,línea 677
+T2.MV_M_VM.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M_VM | sharpe,,,línea 704,línea 677
+T2.MV_M_VM.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M_VM | mdd,1.0,,línea 705,línea 677
+T2.MV_M_VM.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M_VM | costo_anual,0.027227618517235513,,línea 1393,línea 761
+T2.MV_M_VM.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_M_VM | dif_sharpe_vs_1N,,,línea 1395,
+T2.MV_LW_VM.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW_VM | cagr,-1.0,,línea 702,línea 677
+T2.MV_LW_VM.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW_VM | vol,,,línea 703,línea 677
+T2.MV_LW_VM.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW_VM | sharpe,,,línea 704,línea 677
+T2.MV_LW_VM.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW_VM | mdd,1.0,,línea 705,línea 677
+T2.MV_LW_VM.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW_VM | costo_anual,0.016040259473766777,,línea 1393,línea 761
+T2.MV_LW_VM.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | MV_LW_VM | dif_sharpe_vs_1N,,,línea 1395,
+T2.TZ_M_VM.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M_VM | cagr,-0.05043744352883006,,línea 702,línea 677
+T2.TZ_M_VM.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M_VM | vol,7.80298751944357,,línea 703,línea 677
+T2.TZ_M_VM.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M_VM | sharpe,0.3844308562377671,,línea 704,línea 677
+T2.TZ_M_VM.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M_VM | mdd,0.9927375732178891,,línea 705,línea 677
+T2.TZ_M_VM.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M_VM | costo_anual,0.20754524150397474,,línea 1393,línea 761
+T2.TZ_M_VM.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | TZ_M_VM | dif_sharpe_vs_1N,0.07581276304575257,,línea 1395,
+T2.GMVU_M.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_M | cagr,0.016360101772281643,,línea 702,línea 677
+T2.GMVU_M.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_M | vol,0.1932522486127932,,línea 703,línea 677
+T2.GMVU_M.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_M | sharpe,-0.06788592971006063,,línea 704,línea 677
+T2.GMVU_M.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_M | mdd,0.5382525464788483,,línea 705,línea 677
+T2.GMVU_M.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_M | costo_anual,0.030093341419907542,,línea 1393,línea 761
+T2.GMVU_M.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_M | dif_sharpe_vs_1N,-0.3765040229020752,,línea 1395,
+T2.GMVU_LW.cagr,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_LW | cagr,0.03377701804711686,,línea 702,línea 677
+T2.GMVU_LW.vol,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_LW | vol,0.1867843835062131,,línea 703,línea 677
+T2.GMVU_LW.sharpe,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_LW | sharpe,0.01568886560836357,,línea 704,línea 677
+T2.GMVU_LW.mdd,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_LW | mdd,0.4993107219634164,,línea 705,línea 677
+T2.GMVU_LW.costo_anual,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_LW | costo_anual,0.023020299269040645,,línea 1393,línea 761
+T2.GMVU_LW.dif_sharpe_vs_1N,Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción) | GMVU_LW | dif_sharpe_vs_1N,-0.292929227583651,,línea 1395,
+O06,Carteras base cuya versión escalada tiene MENOR Sharpe neto que la original,6,de 6,línea 1403,línea 1402
+O07,Carteras base que no quiebran (con versión escalada comparable),6,,línea 1404,línea 1401
+O08,Estrategias con mayor Sharpe neto que 1/N,"TZ_M, TZ_M_VM",,línea 1405,línea 1395
+B01,Costo estimado de 1/N por unidad transada (mediana de C_t / rotación_t),0.003219295085463648,fracción,línea 1413,
+T3.GMV_M.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_M | c_equilibrio_pb",,,línea 1423,línea 803
+T3.GMV_M.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_M | costo_estimado_pb",35.218137177611645,,línea 1423,línea 1422
+T3.GMV_M.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_M | k_equilibrio",,,línea 803,
+T3.GMV_M.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_M | rotacion",0.2964467957519379,,línea 710,línea 671
+T3.GMV_LW.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_LW | c_equilibrio_pb",,,línea 1423,línea 803
+T3.GMV_LW.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_LW | costo_estimado_pb",34.42715042849762,,línea 1423,línea 1422
+T3.GMV_LW.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_LW | k_equilibrio",,,línea 803,
+T3.GMV_LW.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_LW | rotacion",0.2683852126564018,,línea 710,línea 671
+T3.ERC_M.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_M | c_equilibrio_pb",,,línea 1423,línea 803
+T3.ERC_M.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_M | costo_estimado_pb",32.23063380081589,,línea 1423,línea 1422
+T3.ERC_M.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_M | k_equilibrio",,,línea 803,
+T3.ERC_M.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_M | rotacion",0.08150333296948889,,línea 710,línea 671
+T3.ERC_LW.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_LW | c_equilibrio_pb",,,línea 1423,línea 803
+T3.ERC_LW.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_LW | costo_estimado_pb",32.307005770065444,,línea 1423,línea 1422
+T3.ERC_LW.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_LW | k_equilibrio",,,línea 803,
+T3.ERC_LW.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_LW | rotacion",0.08013698897323862,,línea 710,línea 671
+T3.TZ_M.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | TZ_M | c_equilibrio_pb",88.90354603528979,,línea 1423,línea 803
+T3.TZ_M.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | TZ_M | costo_estimado_pb",32.736724685034794,,línea 1423,línea 1422
+T3.TZ_M.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | TZ_M | k_equilibrio",1.9764420102816074,,línea 803,
+T3.TZ_M.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | TZ_M | rotacion",3.6319543058127466,,línea 710,línea 671
+T3.EW_VM.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | EW_VM | c_equilibrio_pb",,,línea 1423,línea 803
+T3.EW_VM.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | EW_VM | costo_estimado_pb",34.87030380149862,,línea 1423,línea 1422
+T3.EW_VM.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | EW_VM | k_equilibrio",,,línea 803,
+T3.EW_VM.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | EW_VM | rotacion",0.46389058852084153,,línea 710,línea 671
+T3.GMV_M_VM.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_M_VM | c_equilibrio_pb",,,línea 1423,línea 803
+T3.GMV_M_VM.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_M_VM | costo_estimado_pb",34.49640449613827,,línea 1423,línea 1422
+T3.GMV_M_VM.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_M_VM | k_equilibrio",,,línea 803,
+T3.GMV_M_VM.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_M_VM | rotacion",0.6592271534475216,,línea 710,línea 671
+T3.GMV_LW_VM.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_LW_VM | c_equilibrio_pb",,,línea 1423,línea 803
+T3.GMV_LW_VM.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_LW_VM | costo_estimado_pb",35.321826060532885,,línea 1423,línea 1422
+T3.GMV_LW_VM.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_LW_VM | k_equilibrio",,,línea 803,
+T3.GMV_LW_VM.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMV_LW_VM | rotacion",0.6244356485810993,,línea 710,línea 671
+T3.ERC_M_VM.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_M_VM | c_equilibrio_pb",,,línea 1423,línea 803
+T3.ERC_M_VM.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_M_VM | costo_estimado_pb",34.86902109525918,,línea 1423,línea 1422
+T3.ERC_M_VM.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_M_VM | k_equilibrio",,,línea 803,
+T3.ERC_M_VM.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_M_VM | rotacion",0.47042555223602817,,línea 710,línea 671
+T3.ERC_LW_VM.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_LW_VM | c_equilibrio_pb",,,línea 1423,línea 803
+T3.ERC_LW_VM.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_LW_VM | costo_estimado_pb",34.87166342068859,,línea 1423,línea 1422
+T3.ERC_LW_VM.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_LW_VM | k_equilibrio",,,línea 803,
+T3.ERC_LW_VM.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | ERC_LW_VM | rotacion",0.47010928307906535,,línea 710,línea 671
+T3.TZ_M_VM.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | TZ_M_VM | c_equilibrio_pb",422.9667589068412,,línea 1423,línea 803
+T3.TZ_M_VM.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | TZ_M_VM | costo_estimado_pb",33.24337115758016,,línea 1423,línea 1422
+T3.TZ_M_VM.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | TZ_M_VM | k_equilibrio",7.392498351307585,,línea 803,
+T3.TZ_M_VM.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | TZ_M_VM | rotacion",4.0838516365988315,,línea 710,línea 671
+T3.GMVU_M.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMVU_M | c_equilibrio_pb",,,línea 1423,línea 803
+T3.GMVU_M.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMVU_M | costo_estimado_pb",33.50452444796456,,línea 1423,línea 1422
+T3.GMVU_M.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMVU_M | k_equilibrio",,,línea 803,
+T3.GMVU_M.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMVU_M | rotacion",0.5660675034389545,,línea 710,línea 671
+T3.GMVU_LW.c_equilibrio_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMVU_LW | c_equilibrio_pb",,,línea 1423,línea 803
+T3.GMVU_LW.costo_estimado_pb,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMVU_LW | costo_estimado_pb",33.26907662824531,,línea 1423,línea 1422
+T3.GMVU_LW.k_equilibrio,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMVU_LW | k_equilibrio",,,línea 803,
+T3.GMVU_LW.rotacion,"Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR | GMVU_LW | rotacion",0.4371968328593036,,línea 710,línea 671
+T4.GMV_M.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_M | dif_sharpe_anual,-0.2696119321203837,,línea 1442,línea 835
+T4.GMV_M.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_M | error_est_anual,0.1698456738763717,,línea 1442,línea 876
+T4.GMV_M.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_M | p_hac,0.11242353267319083,,línea 877,
+T4.GMV_M.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_M | p_bootstrap,0.1106,,línea 902,
+T4.GMV_M.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_M | p_holm,1.0,,línea 911,
+T4.GMV_LW.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_LW | dif_sharpe_anual,-0.22430061500130474,,línea 1442,línea 835
+T4.GMV_LW.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_LW | error_est_anual,0.15472761774599972,,línea 1442,línea 876
+T4.GMV_LW.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_LW | p_hac,0.1471566431800737,,línea 877,
+T4.GMV_LW.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_LW | p_bootstrap,0.1388,,línea 902,
+T4.GMV_LW.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_LW | p_holm,1.0,,línea 911,
+T4.ERC_M.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_M | dif_sharpe_anual,-0.006271157973189039,,línea 1442,línea 835
+T4.ERC_M.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_M | error_est_anual,0.02526012065858348,,línea 1442,línea 876
+T4.ERC_M.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_M | p_hac,0.8039307826419198,,línea 877,
+T4.ERC_M.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_M | p_bootstrap,0.7986,,línea 902,
+T4.ERC_M.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_M | p_holm,1.0,,línea 911,
+T4.ERC_LW.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_LW | dif_sharpe_anual,-0.0049554953616255,,línea 1442,línea 835
+T4.ERC_LW.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_LW | error_est_anual,0.024522518854908772,,línea 1442,línea 876
+T4.ERC_LW.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_LW | p_hac,0.8398546691144522,,línea 877,
+T4.ERC_LW.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_LW | p_bootstrap,0.8382,,línea 902,
+T4.ERC_LW.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_LW | p_holm,1.0,,línea 911,
+T4.TZ_M.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | TZ_M | dif_sharpe_anual,0.131509823474168,,línea 1442,línea 835
+T4.TZ_M.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | TZ_M | error_est_anual,0.4009768946626258,,línea 1442,línea 876
+T4.TZ_M.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | TZ_M | p_hac,0.7429316466926701,,línea 877,
+T4.TZ_M.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | TZ_M | p_bootstrap,0.7484,,línea 902,
+T4.TZ_M.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | TZ_M | p_holm,1.0,,línea 911,
+T4.EW_VM.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | EW_VM | dif_sharpe_anual,-0.23418655447630177,,línea 1442,línea 835
+T4.EW_VM.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | EW_VM | error_est_anual,0.18159787284179976,,línea 1442,línea 876
+T4.EW_VM.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | EW_VM | p_hac,0.19719352086897768,,línea 877,
+T4.EW_VM.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | EW_VM | p_bootstrap,0.2014,,línea 902,
+T4.EW_VM.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | EW_VM | p_holm,1.0,,línea 911,
+T4.GMV_M_VM.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_M_VM | dif_sharpe_anual,-0.35144696788357793,,línea 1442,línea 835
+T4.GMV_M_VM.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_M_VM | error_est_anual,0.23739516676044523,,línea 1442,línea 876
+T4.GMV_M_VM.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_M_VM | p_hac,0.1387584825788668,,línea 877,
+T4.GMV_M_VM.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_M_VM | p_bootstrap,0.14,,línea 902,
+T4.GMV_M_VM.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_M_VM | p_holm,1.0,,línea 911,
+T4.GMV_LW_VM.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_LW_VM | dif_sharpe_anual,-0.3209325382772957,,línea 1442,línea 835
+T4.GMV_LW_VM.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_LW_VM | error_est_anual,0.23346657694961173,,línea 1442,línea 876
+T4.GMV_LW_VM.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_LW_VM | p_hac,0.16924302411105696,,línea 877,
+T4.GMV_LW_VM.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_LW_VM | p_bootstrap,0.1746,,línea 902,
+T4.GMV_LW_VM.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMV_LW_VM | p_holm,1.0,,línea 911,
+T4.ERC_M_VM.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_M_VM | dif_sharpe_anual,-0.19108014067150594,,línea 1442,línea 835
+T4.ERC_M_VM.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_M_VM | error_est_anual,0.18275917145698672,,línea 1442,línea 876
+T4.ERC_M_VM.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_M_VM | p_hac,0.29577822388109,,línea 877,
+T4.ERC_M_VM.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_M_VM | p_bootstrap,0.3004,,línea 902,
+T4.ERC_M_VM.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_M_VM | p_holm,1.0,,línea 911,
+T4.ERC_LW_VM.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_LW_VM | dif_sharpe_anual,-0.19138070005773625,,línea 1442,línea 835
+T4.ERC_LW_VM.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_LW_VM | error_est_anual,0.18269425880641016,,línea 1442,línea 876
+T4.ERC_LW_VM.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_LW_VM | p_hac,0.2948476765691759,,línea 877,
+T4.ERC_LW_VM.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_LW_VM | p_bootstrap,0.2992,,línea 902,
+T4.ERC_LW_VM.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | ERC_LW_VM | p_holm,1.0,,línea 911,
+T4.TZ_M_VM.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | TZ_M_VM | dif_sharpe_anual,0.07583247259061884,,línea 1442,línea 835
+T4.TZ_M_VM.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | TZ_M_VM | error_est_anual,0.42230972300241404,,línea 1442,línea 876
+T4.TZ_M_VM.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | TZ_M_VM | p_hac,0.8574932897697647,,línea 877,
+T4.TZ_M_VM.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | TZ_M_VM | p_bootstrap,0.8562,,línea 902,
+T4.TZ_M_VM.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | TZ_M_VM | p_holm,1.0,,línea 911,
+T4.GMVU_M.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMVU_M | dif_sharpe_anual,-0.37660190514028186,,línea 1442,línea 835
+T4.GMVU_M.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMVU_M | error_est_anual,0.2532357884692147,,línea 1442,línea 876
+T4.GMVU_M.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMVU_M | p_hac,0.13697279765710713,,línea 877,
+T4.GMVU_M.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMVU_M | p_bootstrap,0.1358,,línea 902,
+T4.GMVU_M.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMVU_M | p_holm,1.0,,línea 911,
+T4.GMVU_LW.dif_sharpe_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMVU_LW | dif_sharpe_anual,-0.29300538233018186,,línea 1442,línea 835
+T4.GMVU_LW.error_est_anual,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMVU_LW | error_est_anual,0.21363006053449327,,línea 1442,línea 876
+T4.GMVU_LW.p_hac,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMVU_LW | p_hac,0.1702020038776797,,línea 877,
+T4.GMVU_LW.p_bootstrap,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMVU_LW | p_bootstrap,0.1668,,línea 902,
+T4.GMVU_LW.p_holm,Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores | GMVU_LW | p_holm,1.0,,línea 911,
+P01,Estrategias con Sharpe neto significativamente DISTINTO de 1/N al 5 % (Holm),0,de 13,línea 1451,línea 911
+P02,Estrategias comparadas con 1/N en el test (excluye 1/N y las que quiebran),13,,línea 1452,
+P03,p-valor bootstrap mínimo entre las estrategias (sin ajuste),0.1106,(GMV_M),línea 1453,línea 902
+P04,p-valor bootstrap máximo entre las estrategias (sin ajuste),0.8562,(TZ_M_VM),línea 1454,línea 902
+P05,p-valor ajustado por Holm mínimo,1.0,,línea 1455,línea 911
+T5.EW.bruto,Sharpe neto según el costo supuesto | EW | bruto,0.3245417312100003,,línea 704,
+T5.EW.AR_mensual,Sharpe neto según el costo supuesto | EW | AR_mensual,0.30861809319201455,,línea 704,línea 677
+T5.EW.AR_dos_dias,Sharpe neto según el costo supuesto | EW | AR_dos_dias,0.30410521256410034,,línea 775,línea 1465
+T5.EW.fijo_10pb,Sharpe neto según el costo supuesto | EW | fijo_10pb,0.3201602816844621,,línea 775,línea 1467
+T5.EW.fijo_25pb,Sharpe neto según el costo supuesto | EW | fijo_25pb,0.3135851429579875,,línea 775,línea 1467
+T5.EW.fijo_50pb,Sharpe neto según el costo supuesto | EW | fijo_50pb,0.30261917994164234,,línea 775,línea 1467
+T5.EW.fijo_100pb,Sharpe neto según el costo supuesto | EW | fijo_100pb,0.2806629381949853,,línea 775,línea 1467
+T5.GMV_M.bruto,Sharpe neto según el costo supuesto | GMV_M | bruto,0.11895730862049231,,línea 704,
+T5.GMV_M.AR_mensual,Sharpe neto según el costo supuesto | GMV_M | AR_mensual,0.039076235649063915,,línea 704,línea 677
+T5.GMV_M.AR_dos_dias,Sharpe neto según el costo supuesto | GMV_M | AR_dos_dias,0.030169833302214174,,línea 775,línea 1465
+T5.GMV_M.fijo_10pb,Sharpe neto según el costo supuesto | GMV_M | fijo_10pb,0.0986710380209091,,línea 775,línea 1467
+T5.GMV_M.fijo_25pb,Sharpe neto según el costo supuesto | GMV_M | fijo_25pb,0.06823712156701585,,línea 775,línea 1467
+T5.GMV_M.fijo_50pb,Sharpe neto según el costo supuesto | GMV_M | fijo_50pb,0.017526345969720244,,línea 775,línea 1467
+T5.GMV_M.fijo_100pb,Sharpe neto según el costo supuesto | GMV_M | fijo_100pb,-0.08368436060068561,,línea 775,línea 1467
+T5.GMV_LW.bruto,Sharpe neto según el costo supuesto | GMV_LW | bruto,0.15843913881905683,,línea 704,
+T5.GMV_LW.AR_mensual,Sharpe neto según el costo supuesto | GMV_LW | AR_mensual,0.08437577594737974,,línea 704,línea 677
+T5.GMV_LW.AR_dos_dias,Sharpe neto según el costo supuesto | GMV_LW | AR_dos_dias,0.07616193621256097,,línea 775,línea 1465
+T5.GMV_LW.fijo_10pb,Sharpe neto según el costo supuesto | GMV_LW | fijo_10pb,0.1398243171030745,,línea 775,línea 1467
+T5.GMV_LW.fijo_25pb,Sharpe neto según el costo supuesto | GMV_LW | fijo_25pb,0.11189487595462061,,línea 775,línea 1467
+T5.GMV_LW.fijo_50pb,Sharpe neto según el costo supuesto | GMV_LW | fijo_50pb,0.06534515107143608,,línea 775,línea 1467
+T5.GMV_LW.fijo_100pb,Sharpe neto según el costo supuesto | GMV_LW | fijo_100pb,-0.02763179626094652,,línea 775,línea 1467
+T5.ERC_M.bruto,Sharpe neto según el costo supuesto | ERC_M | bruto,0.32298672469273526,,línea 704,
+T5.ERC_M.AR_mensual,Sharpe neto según el costo supuesto | ERC_M | AR_mensual,0.3023485651494506,,línea 704,línea 677
+T5.ERC_M.AR_dos_dias,Sharpe neto según el costo supuesto | ERC_M | AR_dos_dias,0.2971116627034159,,línea 775,línea 1465
+T5.ERC_M.fijo_10pb,Sharpe neto según el costo supuesto | ERC_M | fijo_10pb,0.3172141557269542,,línea 775,línea 1467
+T5.ERC_M.fijo_25pb,Sharpe neto según el costo supuesto | ERC_M | fijo_25pb,0.3085516458995748,,línea 775,línea 1467
+T5.ERC_M.fijo_50pb,Sharpe neto según el costo supuesto | ERC_M | fijo_50pb,0.2941052417738874,,línea 775,línea 1467
+T5.ERC_M.fijo_100pb,Sharpe neto según el costo supuesto | ERC_M | fijo_100pb,0.26518493889458483,,línea 775,línea 1467
+T5.ERC_LW.bruto,Sharpe neto según el costo supuesto | ERC_LW | bruto,0.323957827625415,,línea 704,
+T5.ERC_LW.AR_mensual,Sharpe neto según el costo supuesto | ERC_LW | AR_mensual,0.3036638858084122,,línea 704,línea 677
+T5.ERC_LW.AR_dos_dias,Sharpe neto según el costo supuesto | ERC_LW | AR_dos_dias,0.29844846481536824,,línea 775,línea 1465
+T5.ERC_LW.fijo_10pb,Sharpe neto según el costo supuesto | ERC_LW | fijo_10pb,0.3182750271477635,,línea 775,línea 1467
+T5.ERC_LW.fijo_25pb,Sharpe neto según el costo supuesto | ERC_LW | fijo_25pb,0.3097472074969037,,línea 775,línea 1467
+T5.ERC_LW.fijo_50pb,Sharpe neto según el costo supuesto | ERC_LW | fijo_50pb,0.2955253592788755,,línea 775,línea 1467
+T5.ERC_LW.fijo_100pb,Sharpe neto según el costo supuesto | ERC_LW | fijo_100pb,0.2670542529541877,,línea 775,línea 1467
+T5.TZ_M.bruto,Sharpe neto según el costo supuesto | TZ_M | bruto,0.5889303872150131,,línea 704,
+T5.TZ_M.AR_mensual,Sharpe neto según el costo supuesto | TZ_M | AR_mensual,0.44009373607470875,,línea 704,línea 677
+T5.TZ_M.AR_dos_dias,Sharpe neto según el costo supuesto | TZ_M | AR_dos_dias,0.42567281792117434,,línea 775,línea 1465
+T5.TZ_M.fijo_10pb,Sharpe neto según el costo supuesto | TZ_M | fijo_10pb,0.5553034593981714,,línea 775,línea 1467
+T5.TZ_M.fijo_25pb,Sharpe neto según el costo supuesto | TZ_M | fijo_25pb,0.5043784072252717,,línea 775,línea 1467
+T5.TZ_M.fijo_50pb,Sharpe neto según el costo supuesto | TZ_M | fijo_50pb,0.41872938450379243,,línea 775,línea 1467
+T5.TZ_M.fijo_100pb,Sharpe neto según el costo supuesto | TZ_M | fijo_100pb,0.2479755471833662,,línea 775,línea 1467
+T5.EW_VM.bruto,Sharpe neto según el costo supuesto | EW_VM | bruto,0.15880609073300825,,línea 704,
+T5.EW_VM.AR_mensual,Sharpe neto según el costo supuesto | EW_VM | AR_mensual,0.07449240591738461,,línea 704,línea 677
+T5.EW_VM.AR_dos_dias,Sharpe neto según el costo supuesto | EW_VM | AR_dos_dias,0.056803440440697905,,línea 775,línea 1465
+T5.EW_VM.fijo_10pb,Sharpe neto según el costo supuesto | EW_VM | fijo_10pb,0.13736934211806648,,línea 775,línea 1467
+T5.EW_VM.fijo_25pb,Sharpe neto según el costo supuesto | EW_VM | fijo_25pb,0.10519450029022848,,línea 775,línea 1467
+T5.EW_VM.fijo_50pb,Sharpe neto según el costo supuesto | EW_VM | fijo_50pb,0.051551059017687785,,línea 775,línea 1467
+T5.EW_VM.fijo_100pb,Sharpe neto según el costo supuesto | EW_VM | fijo_100pb,-0.05557764985280951,,línea 775,línea 1467
+T5.GMV_M_VM.bruto,Sharpe neto según el costo supuesto | GMV_M_VM | bruto,0.07742431266001018,,línea 704,
+T5.GMV_M_VM.AR_mensual,Sharpe neto según el costo supuesto | GMV_M_VM | AR_mensual,-0.042737530448855164,,línea 704,línea 677
+T5.GMV_M_VM.AR_dos_dias,Sharpe neto según el costo supuesto | GMV_M_VM | AR_dos_dias,-0.0563339242080614,,línea 775,línea 1465
+T5.GMV_M_VM.fijo_10pb,Sharpe neto según el costo supuesto | GMV_M_VM | fijo_10pb,0.04573694694737448,,línea 775,línea 1467
+T5.GMV_M_VM.fijo_25pb,Sharpe neto según el costo supuesto | GMV_M_VM | fijo_25pb,-0.0018026398400898909,,línea 775,línea 1467
+T5.GMV_M_VM.fijo_50pb,Sharpe neto según el costo supuesto | GMV_M_VM | fijo_50pb,-0.08097321104231314,,línea 775,línea 1467
+T5.GMV_M_VM.fijo_100pb,Sharpe neto según el costo supuesto | GMV_M_VM | fijo_100pb,-0.23851404171035226,,línea 775,línea 1467
+T5.GMV_LW_VM.bruto,Sharpe neto según el costo supuesto | GMV_LW_VM | bruto,0.10792755562717299,,línea 704,
+T5.GMV_LW_VM.AR_mensual,Sharpe neto según el costo supuesto | GMV_LW_VM | AR_mensual,-0.012231031818563812,,línea 704,línea 677
+T5.GMV_LW_VM.AR_dos_dias,Sharpe neto según el costo supuesto | GMV_LW_VM | AR_dos_dias,-0.026456737012903176,,línea 775,línea 1465
+T5.GMV_LW_VM.fijo_10pb,Sharpe neto según el costo supuesto | GMV_LW_VM | fijo_10pb,0.07646158556392883,,línea 775,línea 1467
+T5.GMV_LW_VM.fijo_25pb,Sharpe neto según el costo supuesto | GMV_LW_VM | fijo_25pb,0.029252396766393327,,línea 775,línea 1467
+T5.GMV_LW_VM.fijo_50pb,Sharpe neto según el costo supuesto | GMV_LW_VM | fijo_50pb,-0.049372057378624226,,línea 775,línea 1467
+T5.GMV_LW_VM.fijo_100pb,Sharpe neto según el costo supuesto | GMV_LW_VM | fijo_100pb,-0.20583810911318853,,línea 775,línea 1467
+T5.ERC_M_VM.bruto,Sharpe neto según el costo supuesto | ERC_M_VM | bruto,0.20689264696262508,,línea 704,
+T5.ERC_M_VM.AR_mensual,Sharpe neto según el costo supuesto | ERC_M_VM | AR_mensual,0.1175876159757122,,línea 704,línea 677
+T5.ERC_M_VM.AR_dos_dias,Sharpe neto según el costo supuesto | ERC_M_VM | AR_dos_dias,0.10051763332167805,,línea 775,línea 1465
+T5.ERC_M_VM.fijo_10pb,Sharpe neto según el costo supuesto | ERC_M_VM | fijo_10pb,0.1840281785554881,,línea 775,línea 1467
+T5.ERC_M_VM.fijo_25pb,Sharpe neto según el costo supuesto | ERC_M_VM | fijo_25pb,0.14970561565273477,,línea 775,línea 1467
+T5.ERC_M_VM.fijo_50pb,Sharpe neto según el costo supuesto | ERC_M_VM | fijo_50pb,0.09247143977340684,,línea 775,línea 1467
+T5.ERC_M_VM.fijo_100pb,Sharpe neto según el costo supuesto | ERC_M_VM | fijo_100pb,-0.02184581026088595,,línea 775,línea 1467
+T5.ERC_LW_VM.bruto,Sharpe neto según el costo supuesto | ERC_LW_VM | bruto,0.20643843491429426,,línea 704,
+T5.ERC_LW_VM.AR_mensual,Sharpe neto según el costo supuesto | ERC_LW_VM | AR_mensual,0.11728713470758312,,línea 704,línea 677
+T5.ERC_LW_VM.AR_dos_dias,Sharpe neto según el costo supuesto | ERC_LW_VM | AR_dos_dias,0.1001953802874124,,línea 775,línea 1465
+T5.ERC_LW_VM.fijo_10pb,Sharpe neto según el costo supuesto | ERC_LW_VM | fijo_10pb,0.1836217065359277,,línea 775,línea 1467
+T5.ERC_LW_VM.fijo_25pb,Sharpe neto según el costo supuesto | ERC_LW_VM | fijo_25pb,0.14937083236515772,,línea 775,línea 1467
+T5.ERC_LW_VM.fijo_50pb,Sharpe neto según el costo supuesto | ERC_LW_VM | fijo_50pb,0.09225618791259524,,línea 775,línea 1467
+T5.ERC_LW_VM.fijo_100pb,Sharpe neto según el costo supuesto | ERC_LW_VM | fijo_100pb,-0.021822883543685428,,línea 775,línea 1467
+T5.TZ_M_VM.bruto,Sharpe neto según el costo supuesto | TZ_M_VM | bruto,0.4116410157208154,,línea 704,
+T5.TZ_M_VM.AR_mensual,Sharpe neto según el costo supuesto | TZ_M_VM | AR_mensual,0.3844308562377671,,línea 704,línea 677
+T5.TZ_M_VM.AR_dos_dias,Sharpe neto según el costo supuesto | TZ_M_VM | AR_dos_dias,0.38167894025877847,,línea 775,línea 1465
+T5.TZ_M_VM.fijo_10pb,Sharpe neto según el costo supuesto | TZ_M_VM | fijo_10pb,0.4052534811909112,,línea 775,línea 1467
+T5.TZ_M_VM.fijo_25pb,Sharpe neto según el costo supuesto | TZ_M_VM | fijo_25pb,0.3956531075703929,,línea 775,línea 1467
+T5.TZ_M_VM.fijo_50pb,Sharpe neto según el costo supuesto | TZ_M_VM | fijo_50pb,0.3796058791826339,,línea 775,línea 1467
+T5.TZ_M_VM.fijo_100pb,Sharpe neto según el costo supuesto | TZ_M_VM | fijo_100pb,0.34736560606835265,,línea 775,línea 1467
+T5.GMVU_M.bruto,Sharpe neto según el costo supuesto | GMVU_M | bruto,0.0905455762043294,,línea 704,
+T5.GMVU_M.AR_mensual,Sharpe neto según el costo supuesto | GMVU_M | AR_mensual,-0.06788592971006063,,línea 704,línea 677
+T5.GMVU_M.AR_dos_dias,Sharpe neto según el costo supuesto | GMVU_M | AR_dos_dias,-0.09045034689034125,,línea 775,línea 1465
+T5.GMVU_M.fijo_10pb,Sharpe neto según el costo supuesto | GMVU_M | fijo_10pb,0.05388878572138359,,línea 775,línea 1467
+T5.GMVU_M.fijo_25pb,Sharpe neto según el costo supuesto | GMVU_M | fijo_25pb,-0.0010724516222621785,,línea 775,línea 1467
+T5.GMVU_M.fijo_50pb,Sharpe neto según el costo supuesto | GMVU_M | fijo_50pb,-0.0924751739478146,,línea 775,línea 1467
+T5.GMVU_M.fijo_100pb,Sharpe neto según el costo supuesto | GMVU_M | fijo_100pb,-0.27363738789267245,,línea 775,línea 1467
+T5.GMVU_LW.bruto,Sharpe neto según el costo supuesto | GMVU_LW | bruto,0.14105306090527753,,línea 704,
+T5.GMVU_LW.AR_mensual,Sharpe neto según el costo supuesto | GMVU_LW | AR_mensual,0.01568886560836357,,línea 704,línea 677
+T5.GMVU_LW.AR_dos_dias,Sharpe neto según el costo supuesto | GMVU_LW | AR_dos_dias,-0.0022652564662216292,,línea 775,línea 1465
+T5.GMVU_LW.fijo_10pb,Sharpe neto según el costo supuesto | GMVU_LW | fijo_10pb,0.11172570079090359,,línea 775,línea 1467
+T5.GMVU_LW.fijo_25pb,Sharpe neto según el costo supuesto | GMVU_LW | fijo_25pb,0.06772499289380012,,línea 775,línea 1467
+T5.GMVU_LW.fijo_50pb,Sharpe neto según el costo supuesto | GMVU_LW | fijo_50pb,-0.005565714304683595,,línea 775,línea 1467
+T5.GMVU_LW.fijo_100pb,Sharpe neto según el costo supuesto | GMVU_LW | fijo_100pb,-0.15151733265775,,línea 775,línea 1467
+T6.GMV_M.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_M | principal,-0.2695418575429506,,línea 1395,
+T6.GMV_M.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_M | R1_ventana_504,-0.17309535427139505,,línea 973,línea 963
+T6.GMV_M.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_M | R2_desde_2022_10,-0.3175007447392675,,línea 979,línea 963
+T6.GMV_M.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_M | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.GMV_M.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_M | R3_p_boot_b10,0.118,,línea 989,línea 902
+T6.GMV_LW.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_LW | principal,-0.2242423172446348,,línea 1395,
+T6.GMV_LW.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_LW | R1_ventana_504,-0.1402474896608048,,línea 973,línea 963
+T6.GMV_LW.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_LW | R2_desde_2022_10,-0.24904044541183623,,línea 979,línea 963
+T6.GMV_LW.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_LW | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.GMV_LW.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_LW | R3_p_boot_b10,0.1502,,línea 989,línea 902
+T6.ERC_M.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_M | principal,-0.0062695280425639766,,línea 1395,
+T6.ERC_M.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_M | R1_ventana_504,0.0042569639838326845,,línea 973,línea 963
+T6.ERC_M.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_M | R2_desde_2022_10,0.03212489610341218,,línea 979,línea 963
+T6.ERC_M.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_M | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.ERC_M.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_M | R3_p_boot_b10,0.8026,,línea 989,línea 902
+T6.ERC_LW.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_LW | principal,-0.00495420738360236,,línea 1395,
+T6.ERC_LW.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_LW | R1_ventana_504,0.004334965244949807,,línea 973,línea 963
+T6.ERC_LW.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_LW | R2_desde_2022_10,0.033407805581246564,,línea 979,línea 963
+T6.ERC_LW.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_LW | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.ERC_LW.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_LW | R3_p_boot_b10,0.8364,,línea 989,línea 902
+T6.MV_M.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_M | principal,,,línea 1395,
+T6.MV_M.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_M | R1_ventana_504,,,línea 973,línea 963
+T6.MV_M.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_M | R2_desde_2022_10,,,línea 979,línea 963
+T6.MV_M.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_M | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.MV_M.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_M | R3_p_boot_b10,,,línea 989,línea 902
+T6.MV_LW.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_LW | principal,,,línea 1395,
+T6.MV_LW.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_LW | R1_ventana_504,,,línea 973,línea 963
+T6.MV_LW.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_LW | R2_desde_2022_10,,,línea 979,línea 963
+T6.MV_LW.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_LW | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.MV_LW.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_LW | R3_p_boot_b10,,,línea 989,línea 902
+T6.TZ_M.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | TZ_M | principal,0.1314756428826942,,línea 1395,
+T6.TZ_M.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | TZ_M | R1_ventana_504,0.18355539233406554,,línea 973,línea 963
+T6.TZ_M.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | TZ_M | R2_desde_2022_10,-0.7043320003097152,,línea 979,línea 963
+T6.TZ_M.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | TZ_M | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.TZ_M.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | TZ_M | R3_p_boot_b10,0.7512,,línea 989,línea 902
+T6.EW_VM.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | EW_VM | principal,-0.23412568727462996,,línea 1395,
+T6.EW_VM.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | EW_VM | R1_ventana_504,-0.06957702939127336,,línea 973,línea 963
+T6.EW_VM.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | EW_VM | R2_desde_2022_10,-0.25097866704604344,,línea 979,línea 963
+T6.EW_VM.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | EW_VM | R4_vm_sin_apalancar,-0.15800308047725237,,línea 983,línea 963
+T6.EW_VM.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | EW_VM | R3_p_boot_b10,0.2058,,línea 989,línea 902
+T6.GMV_M_VM.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_M_VM | principal,-0.3513556236408697,,línea 1395,
+T6.GMV_M_VM.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_M_VM | R1_ventana_504,-0.20188007178468434,,línea 973,línea 963
+T6.GMV_M_VM.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_M_VM | R2_desde_2022_10,-0.31202318747703073,,línea 979,línea 963
+T6.GMV_M_VM.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_M_VM | R4_vm_sin_apalancar,-0.3406468612684448,,línea 983,línea 963
+T6.GMV_M_VM.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_M_VM | R3_p_boot_b10,0.1412,,línea 989,línea 902
+T6.GMV_LW_VM.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_LW_VM | principal,-0.3208491250105784,,línea 1395,
+T6.GMV_LW_VM.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_LW_VM | R1_ventana_504,-0.17428754388370588,,línea 973,línea 963
+T6.GMV_LW_VM.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_LW_VM | R2_desde_2022_10,-0.2782252749573788,,línea 979,línea 963
+T6.GMV_LW_VM.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_LW_VM | R4_vm_sin_apalancar,-0.3200802489076827,,línea 983,línea 963
+T6.GMV_LW_VM.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMV_LW_VM | R3_p_boot_b10,0.1718,,línea 989,línea 902
+T6.ERC_M_VM.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_M_VM | principal,-0.19103047721630234,,línea 1395,
+T6.ERC_M_VM.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_M_VM | R1_ventana_504,-0.05250043421449302,,línea 973,línea 963
+T6.ERC_M_VM.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_M_VM | R2_desde_2022_10,-0.17992166507287966,,línea 979,línea 963
+T6.ERC_M_VM.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_M_VM | R4_vm_sin_apalancar,-0.15491761481549166,,línea 983,línea 963
+T6.ERC_M_VM.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_M_VM | R3_p_boot_b10,0.3032,,línea 989,línea 902
+T6.ERC_LW_VM.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_LW_VM | principal,-0.19133095848443143,,línea 1395,
+T6.ERC_LW_VM.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_LW_VM | R1_ventana_504,-0.052592550575981084,,línea 973,línea 963
+T6.ERC_LW_VM.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_LW_VM | R2_desde_2022_10,-0.1812882695770266,,línea 979,línea 963
+T6.ERC_LW_VM.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_LW_VM | R4_vm_sin_apalancar,-0.1538473587638781,,línea 983,línea 963
+T6.ERC_LW_VM.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | ERC_LW_VM | R3_p_boot_b10,0.3024,,línea 989,línea 902
+T6.MV_M_VM.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_M_VM | principal,,,línea 1395,
+T6.MV_M_VM.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_M_VM | R1_ventana_504,,,línea 973,línea 963
+T6.MV_M_VM.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_M_VM | R2_desde_2022_10,,,línea 979,línea 963
+T6.MV_M_VM.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_M_VM | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.MV_M_VM.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_M_VM | R3_p_boot_b10,,,línea 989,línea 902
+T6.MV_LW_VM.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_LW_VM | principal,,,línea 1395,
+T6.MV_LW_VM.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_LW_VM | R1_ventana_504,,,línea 973,línea 963
+T6.MV_LW_VM.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_LW_VM | R2_desde_2022_10,,,línea 979,línea 963
+T6.MV_LW_VM.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_LW_VM | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.MV_LW_VM.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | MV_LW_VM | R3_p_boot_b10,,,línea 989,línea 902
+T6.TZ_M_VM.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | TZ_M_VM | principal,0.07581276304575257,,línea 1395,
+T6.TZ_M_VM.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | TZ_M_VM | R1_ventana_504,0.17212201978091712,,línea 973,línea 963
+T6.TZ_M_VM.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | TZ_M_VM | R2_desde_2022_10,-0.7882231175377251,,línea 979,línea 963
+T6.TZ_M_VM.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | TZ_M_VM | R4_vm_sin_apalancar,0.09708765598584151,,línea 983,línea 963
+T6.TZ_M_VM.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | TZ_M_VM | R3_p_boot_b10,0.8566,,línea 989,línea 902
+T6.GMVU_M.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMVU_M | principal,-0.3765040229020752,,línea 1395,
+T6.GMVU_M.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMVU_M | R1_ventana_504,-0.20063842180728056,,línea 973,línea 963
+T6.GMVU_M.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMVU_M | R2_desde_2022_10,-0.41896033826010215,,línea 979,línea 963
+T6.GMVU_M.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMVU_M | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.GMVU_M.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMVU_M | R3_p_boot_b10,0.1444,,línea 989,línea 902
+T6.GMVU_LW.principal,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMVU_LW | principal,-0.292929227583651,,línea 1395,
+T6.GMVU_LW.R1_ventana_504,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMVU_LW | R1_ventana_504,-0.1557434714757568,,línea 973,línea 963
+T6.GMVU_LW.R2_desde_2022_10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMVU_LW | R2_desde_2022_10,-0.2793411004278421,,línea 979,línea 963
+T6.GMVU_LW.R4_vm_sin_apalancar,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMVU_LW | R4_vm_sin_apalancar,,,línea 983,línea 963
+T6.GMVU_LW.R3_p_boot_b10,Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10 | GMVU_LW | R3_p_boot_b10,0.1748,,línea 989,línea 902
+R01,"Con ventana de 504 días, estrategias que quiebran","MV_M (2020-04-14), MV_LW (2020-04-14), MV_M_VM (2019-04-10), MV_LW_VM (2019-04-15)",,línea 991,
+R05,R1: primer rebalanceo con ventana larga,2019-01-31,,línea 990,
+R06,R1: rebalanceos con ventana larga,89,,línea 990,
+R07,R2: días del subperíodo,925,días,línea 992,
+R03,Estrategias con Sharpe neto mayor que 1/N (principal / R1 / R2 / R4),2 / 4 / 2 / 1,,línea 1488,
+R08,Estrategias con Sharpe neto mayor que 1/N (principal),2,,línea 1488,
+R09,Estrategias con Sharpe neto mayor que 1/N (R1_ventana_504),4,,línea 1488,
+R10,Estrategias con Sharpe neto mayor que 1/N (R2_desde_2022_10),2,,línea 1488,
+R11,Estrategias con Sharpe neto mayor que 1/N (R4_vm_sin_apalancar),1,,línea 1488,
+R04,Estrategias con p del bootstrap (bloque 10) < 5 % sin ajuste,0,,línea 1493,línea 989
+V01,"Ledoit-Wolf propio vs sklearn, diferencia máxima [OK]",2.7755575615628914e-17,,línea 1087,
+V02,GMV solo largos: violación relativa máxima de KKT en 186 matrices [OK],8.091297256780334e-16,,línea 1102,
+V03,GMV con cortos (fórmula cerrada): Σw = 1 y Σw igual en todos los activos [OK],0.0,,línea 1107,
+V04,ERC: dispersión relativa de las contribuciones al riesgo [OK],5.567807220653294e-16,,línea 1123,
+V05,GMV tiene la menor varianza dentro de la ventana [OK],0.028553218165233103,var. anual,línea 1132,línea 1130
+V06,"Tu-Zhou: δ en [0,1] y T > N+4 [OK]",0.20720029644056132,δ,línea 564,
+V07,"Motor vs implementación independiente (1/N), diferencia máxima diaria [OK]",5.915407053080912e-16,,línea 1161,
+V08,"Sin mirar el futuro: pesos hasta 2022-07-29 con otro futuro, diferencia máxima [OK]",0.0,,línea 1177,
+V09,Caso a mano (deriva y rotación) [OK],0.10000000000000003,rotación,línea 1187,
+V10,"Spearman promedio (por año, entre acciones) spread AR vs iliquidez de Amihud [OK]",0.1372807055373469,(10 años),línea 1213,línea 1212
+V11,"Costos: motor con costos vs serie bruta menos costos, diferencia máxima [OK]",0.0,,línea 1218,
+V12,En c* los Sharpe netos coinciden: diferencia máxima (2 estrategias) [OK],7.076925157001313e-10,,línea 1226,
+V13,"Test HAC: tasa de rechazo con H0 verdadera (300 simulaciones, T=1924) [OK]",0.06666666666666667,,línea 1234,
+V14,"Error estándar HAC / iid (Jobson-Korkie-Memmel), ERC_LW vs 1/N bruto [OK]",0.9624282548657469,,línea 1241,
+V15,"Abdi-Ranaldo, caso a mano (spread verdadero ≈ 2 %) [OK]",0.02000066670666989,,línea 1249,
+V16,"Núcleo de robustez con parámetros principales = T2 (Sharpe neto), diferencia máxima [OK]",0.0,,línea 1256,

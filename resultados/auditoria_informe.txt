@@ -1,0 +1,26 @@
+Números literales que quedan en el texto del informe (fuera de los marcadores <<ID>>).
+[fórmula] = constante dentro de una fórmula; [REVISAR] = número escrito a mano (debe ser 0).
+Permitidos por nombre: nombre de la estrategia equiponderada, identificador de cifra, tabla, figura o variante (T2, V10, R1, F4...), número de ecuación del artículo citado, número de proposición del artículo citado, nombre del procedimiento de quiebra de EE. UU., referencia a una sección del informe, cuartil de la revista, nombre, código del curso, número de ecuación del artículo citado, sección de la salida de main.py, nombre del método de preblanqueo (Andrews y Monahan), sufijo de estrategia
+
+  [fórmula]  $r_t=(P_t+D_t)/P_{t-1}-1$
+  [fórmula]  $rf_t=\text{TPM}_t/(100\cdot D)$
+  [fórmula]  $\Sigma^{*}=\delta_{LW}\,m\,I+(1-\delta_{LW})\hat\Sigma$
+  [fórmula]  $\mathbf 1'w=1$
+  [fórmula]  $w\ge 0$
+  [fórmula]  $\Sigma^{-1}\mathbf 1/\mathbf 1'\Sigma^{-1}\mathbf 1$
+  [fórmula]  $w=\Sigma^{-1}\hat\mu/\gamma$
+  [fórmula]  $1-\mathbf 1'w$
+  [fórmula]  $w=(1-\delta)\,w_{EW}+\delta\,\bar w$
+  [fórmula]  $\tilde\theta^2$
+  [fórmula]  $w_i\leftarrow w_i(1+r_i)/(1+r_p)$
+  [fórmula]  $r_p=\sum_i w_ir_i+(1-\sum_i w_i)\,rf$
+  [fórmula]  $s_t=\min\{\sigma^2_{L,t}/\sigma^2_{C,t},\,\bar s\}$
+  [fórmula]  $\sigma^2_{L,t}$
+  [fórmula]  $\sigma^2_{C,t}$
+  [fórmula]  $s_t>1$
+  [fórmula]  $\eta_t=(\ln P^{\text{máx}}_t+\ln P^{\text{mín}}_t)/2$
+  [fórmula]  $\hat s=\sqrt{\max\{4\,\overline{(c_t-\eta_t)(c_t-\eta_{t+1})},0\}}$
+  [fórmula]  $C_t=\sum_i(\hat s_{i,t}/2)\,|\Delta w_{i,t}|$
+  [fórmula]  $H_0:\ SR_i=SR_{ }$
+
+Números escritos a mano fuera de fórmulas: 0

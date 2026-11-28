@@ -1,0 +1,54 @@
+fecha_efectiva,accion,nemo,empresa,fuente_tipo,fuente,nota
+2018-09-24,INICIAL,COPEC,Empresas Copec,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,Lista inicial S&P/CLX IPSA (30); peso 9.0%
+2018-09-24,INICIAL,FALABELLA,SACI Falabella,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,8.0%
+2018-09-24,INICIAL,BSANTANDER,Banco Santander Chile,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,7.6%
+2018-09-24,INICIAL,CMPC,Empresas CMPC,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,7.1%
+2018-09-24,INICIAL,CHILE,Banco de Chile,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,6.8%
+2018-09-24,INICIAL,ENELAM,Enel Americas,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,6.5%
+2018-09-24,INICIAL,SQM-B,SQM serie B,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,6.4%
+2018-09-24,INICIAL,CENCOSUD,Cencosud,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,4.9%
+2018-09-24,INICIAL,BCI,Banco de Credito e Inversiones,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,4.8%
+2018-09-24,INICIAL,ENELCHILE,Enel Chile,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,4.3%
+2018-09-24,INICIAL,LTM,LATAM Airlines Group,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,4.1%
+2018-09-24,INICIAL,SM-CHILE B,Sociedad Matriz Banco de Chile B,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,3.4%
+2018-09-24,INICIAL,CCU,Compania Cervecerias Unidas,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,3.1%
+2018-09-24,INICIAL,ITAUCORP,Itau Corpbanca (hoy Banco Itau Chile; nemo ITAUCL),primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,2.6%
+2018-09-24,INICIAL,PARAUCO,Parque Arauco,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,2.6%
+2018-09-24,INICIAL,AGUAS-A,Aguas Andinas,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,2.4%
+2018-09-24,INICIAL,COLBUN,Colbun,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,2.4%
+2018-09-24,INICIAL,ENTEL,Entel,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,1.7%
+2018-09-24,INICIAL,ECL,Engie Energia Chile,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,1.5%
+2018-09-24,INICIAL,RIPLEY,Ripley Corp,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,1.4%
+2018-09-24,INICIAL,CONCHATORO,Vina Concha y Toro,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,1.4%
+2018-09-24,INICIAL,AESGENER,AES Gener (desde 2021 AES Andes; nemo AESANDES),primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,1.2%
+2018-09-24,INICIAL,ANDINA-B,Embotelladora Andina B,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,1.2%
+2018-09-24,INICIAL,CAP,CAP,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,1.1%
+2018-09-24,INICIAL,SONDA,Sonda,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,1.1%
+2018-09-24,INICIAL,ILC,Inversiones La Construccion,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,0.8%
+2018-09-24,INICIAL,SALFACORP,Salfacorp,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,0.8%
+2018-09-24,INICIAL,VAPORES,Cia Sud Americana de Vapores,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,0.7%
+2018-09-24,INICIAL,SECURITY,Grupo Security,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,0.7%
+2018-09-24,INICIAL,ENELGXCH,Enel Generacion Chile,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20180907-sp-clx-ipsa-sept-2018-rebalance.pdf,0.5%
+2019-03-18,ENTRA,MALLPLAZA,Plaza S.A. (Mallplaza),prensa,https://www.df.cl/mercados/mercados-en-accion/incorporacion-de-mallplaza-al-ipsa-impulsa-accion-al-alza,DF 13-03-2019; fecha = lunes tras el 3er viernes de marzo (regla S&P)
+2019-03-18,SALE,ENELGXCH,Enel Generacion Chile,prensa,https://www.df.cl/mercados/mercados-en-accion/incorporacion-de-mallplaza-al-ipsa-impulsa-accion-al-alza,Reemplazada por Mallplaza
+2019-06-03,SALE,SM-CHILE B,Sociedad Matriz Banco de Chile B,primaria,https://www.dcv.cl/en/news-center/bulletins/articulos/5945-distribution-of-shares-sm-chile-s-a.html,Disolucion: la Bolsa cancela la inscripcion al inicio del lunes 03-06-2019; canje 3.3834 CHILE por accion; IPSA queda con 29 (DF)
+2019-09-23,ENTRA,IAM,Inversiones Aguas Metropolitanas,primaria,https://www.spglobal.com/spdji/es/documents/index-news-and-announcements-lls/20190913-sp-ipsa-rebalance-announcement-spa.pdf,Sin salidas; vuelve a 30
+2020-06-01,SALE,LTM,LATAM Airlines Group,prensa,https://www.latercera.com/pulso-trader/noticia/smu-y-cencoshop-ingresan-al-sp-ipsa-sale-salfacorp/NIMSDTQEBJFAXPTNKU3RS7HGRM/,Capitulo 11; S&P DJI anuncio 27-05-2020
+2020-06-22,ENTRA,SMU,SMU,prensa,https://www.latercera.com/pulso-trader/noticia/smu-y-cencoshop-ingresan-al-sp-ipsa-sale-salfacorp/NIMSDTQEBJFAXPTNKU3RS7HGRM/,Rebalanceo de marzo 2020 postergado por COVID
+2020-06-22,ENTRA,CENCOSHOPP,Cencosud Shopping,prensa,https://www.latercera.com/pulso-trader/noticia/smu-y-cencoshop-ingresan-al-sp-ipsa-sale-salfacorp/NIMSDTQEBJFAXPTNKU3RS7HGRM/,
+2020-06-22,SALE,SALFACORP,Salfacorp,prensa,https://www.latercera.com/pulso-trader/noticia/smu-y-cencoshop-ingresan-al-sp-ipsa-sale-salfacorp/NIMSDTQEBJFAXPTNKU3RS7HGRM/,
+2020-09-21,SIN_CAMBIOS,,,primaria,https://www.spglobal.com/spdji/en/documents/index-news-and-announcements/20200908-sp-dji-announces-rebalancing-results-for-the-sp-ipsa-index-annoucement.pdf,no additions or deletions
+2021-03-22,SIN_CAMBIOS,,,inferida,https://spglobal.com/spdji/es/documents/education/education-the-sp-ipsa-esg-tilted-index-es.pdf,No se encontro el anuncio; S&P DJI informa 30 componentes al 18-06-2021 y la cadena de eventos termina exactamente en la lista MSCI 2026
+2021-09-20,SALE,ILC,Inversiones La Construccion,primaria,https://spglobal.com/spdji/es/documents/indexnews/announcements/20210910-1443225/1443225_spipsaseptember2021rebalanceannouncement(spanish)-final.pdf,
+2022-01-13,SALE,AESGENER,AES Andes,primaria,https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220110-1448968/1448968_s&pdowjonesannounceschangestothes&pclxindices(english).pdf,OPA del controlador; fuera de ciclo
+2022-03-21,ENTRA,QUINENCO,Quinenco,primaria,https://spglobal.com/spdji/es/documents/index-news-and-announcements/20220311-sp-dow-jones-indices-announces-rebalancing-results-for-the-sp-ipsa-index-es.pdf,
+2022-09-20,ENTRA,ORO BLANCO,Sociedad de Inversiones Oro Blanco (desde 2026 Pampa Investments),primaria,https://spglobal.com/spdji/es/documents/index-news-and-announcements/20220907-spdji-announces-final-rebalancing-results-for-the-sp-ipsa-index-es.pdf,
+2022-09-20,SALE,SECURITY,Grupo Security,primaria,https://spglobal.com/spdji/es/documents/index-news-and-announcements/20220907-spdji-announces-final-rebalancing-results-for-the-sp-ipsa-index-es.pdf,
+2023-03-20,ENTRA,LTM,LATAM Airlines Group,prensa,https://www.df.cl/mercados/bolsa-monedas/latam-volvera-al-ipsa-despues-de-casi-tres-anos-de-ser-excluida-por,S&P DJI corrigio el anuncio del 10-03-2023 (que nombraba a SECURITY): entra Latam en su lugar
+2023-09-20,SALE,SONDA,Sonda,primaria,https://www.spglobal.com/spdji/es/documents/index-news-and-announcements/20230906-sp-ipsa-september-2023-rebalance-announcement-spanish.pdf,
+2024-03-18,SIN_CAMBIOS,,,primaria,https://www.spglobal.com/spdji/es/documents/index-news-and-announcements/20240308-spdji-announces-changes-to-the-ipsa-index-es.pdf,no resulto en adiciones ni eliminaciones
+2024-09-23,SALE,ORO BLANCO,Sociedad de Inversiones Oro Blanco,prensa,https://www.latercera.com/pulso/noticia/principal-indicador-de-la-bolsa-de-santiago-reducira-numero-de-empresas-que-lo-componen/DEKOA7ISIFBOVBDUAKBOF6E6ZU/,Queda con 28
+2025-03-24,ENTRA,ILC,Inversiones La Construccion,primaria,https://www.spglobal.com/spdji/es/documents/index-news-and-announcements/20250314-spdji-announces-changes-to-the-ipsa-index-es.pdf,
+2025-09-22,ENTRA,SALFACORP,Salfacorp,prensa,https://www.emol.com/noticias/Economia/2025/09/11/1177618/salfacorp-ipsa-regresa.html,Queda con 30
+2026-03-23,SIN_CAMBIOS,,,primaria,https://www.spglobal.com/spdji/es/documents/index-news-and-announcements/20260313-sp-dow-jones-indices-announces-changes-to-the-ipsa-index-es.pdf,sin eliminaciones ni adiciones
+2026-09-01,ENTRA,ORO BLANCO,Pampa Investments (ex Oro Blanco),prensa,https://chocale.cl/2026/08/los-cambios-que-se-vienen-en-el-ipsa-estas-son-las-31-empresas-que-formaran-parte-del-indice/,MSCI IPSA parte con 31; mismo emisor que ORO BLANCO

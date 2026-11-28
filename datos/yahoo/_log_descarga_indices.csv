@@ -1,0 +1,10 @@
+tipo,nemo,ticker_yahoo,archivo,filas,desde,hasta,tiene_adj_close,n_dividendos,n_splits,pct_volumen_cero,descargado,yfinance,python
+indice,^IPSA,^IPSA,,0,,,False,0,0,,2026-11-27 18:25,1.8.0,3.12.11
+indice,IPSA.SN,IPSA.SN,,0,,,False,0,0,,2026-11-27 18:25,1.8.0,3.12.11
+indice,^SPIPSA,^SPIPSA,,0,,,False,0,0,,2026-11-27 18:25,1.8.0,3.12.11
+indice,SP-IPSA.SN,SP-IPSA.SN,,0,,,False,0,0,,2026-11-27 18:25,1.8.0,3.12.11
+indice,SPCLXIPSA.SN,SPCLXIPSA.SN,,0,,,False,0,0,,2026-11-27 18:25,1.8.0,3.12.11
+indice,MXIPSAGC.SN,MXIPSAGC.SN,,0,,,False,0,0,,2026-11-27 18:25,1.8.0,3.12.11
+indice,MXIPSAPC.SN,MXIPSAPC.SN,,0,,,False,0,0,,2026-11-27 18:25,1.8.0,3.12.11
+indice,CFMITNIPSA.SN,CFMITNIPSA.SN,CFMITNIPSA.SN.csv,2461,2017-01-03,2026-11-26,True,180,0,4.0,2026-11-27 18:25,1.8.0,3.12.11
+indice,CFIETFIPSA.SN,CFIETFIPSA.SN,,0,,,False,0,0,,2026-11-27 18:25,1.8.0,3.12.11
