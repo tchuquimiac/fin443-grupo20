@@ -14,6 +14,7 @@ pip install -r requirements.txt
 python codigo/main.py
 ```
 - También se puede abrir `codigo/main.py` en Spyder y presionar F5.
+- Si no está instalado scikit-learn, `main.py` corre igual y omite solo la validación V01 (626 cifras en vez de 627; ninguna otra cambia). Con `pip install -r requirements.txt` queda instalado.
 - Todo el proyecto es ese único archivo: lee los datos ya descargados de `datos/`, no usa internet y escribe todo en `resultados/`.
 - Tarda menos de dos minutos.
 - No tiene rutas propias: todas cuelgan de la ubicación del repositorio (`RAIZ`, PARTE 0).

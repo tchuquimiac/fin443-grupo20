@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 
 TOL_REL, TOL_ABS = 1e-10, 1e-12
+OPCIONALES = {"V01": "scikit-learn"}   # validación que main.py omite si falta ese paquete
 RAIZ = Path(__file__).resolve().parents[1]
 VERIF = RAIZ / "resultados" / "verificaciones"
 
@@ -60,7 +61,11 @@ def comparar(a, b):
     if solo_a or solo_b:
         lineas.append(f"Solo en A: {solo_a}")
         lineas.append(f"Solo en B: {solo_b}")
-    ok = not distintas and not solo_a and not solo_b
+    faltan = [i for i in solo_a + solo_b if i not in OPCIONALES]
+    ok = not distintas and not faltan
+    if ok and (solo_a or solo_b):
+        lineas.append("  " + "; ".join(f"{i} solo se calcula si está instalado {OPCIONALES[i]}" for i in solo_a + solo_b)
+                      + " (es una validación; ninguna otra cifra depende de ese paquete).")
     lineas.append("[OK] Las dos corridas producen las mismas cifras." if ok else "[REVISAR] Las corridas difieren.")
     return ok, lineas
 

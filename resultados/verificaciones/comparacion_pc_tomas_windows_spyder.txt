@@ -1,0 +1,15 @@
+Verificación: corrida de Tomás en su PC con Windows y Spyder (F5 sobre codigo/main.py), 28-11-2026.
+Carpeta: el ZIP del repositorio descargado de GitHub (commit b647c92); codigo/main.py con la misma huella md5 que ese commit (cbe0a55c553a1b18c7907c7a4aa90a70).
+Entorno de la corrida (primera línea de su log): Python 3.12.11, pandas 3.0.0, numpy 2.4.2, scipy 1.17.0, Windows; sin scikit-learn.
+A = resultados/cifras_informe.csv del repositorio; B = resultados/cifras_informe.csv que generó esa corrida.
+Salida de: python codigo/comparar_corridas.py <A> <B>
+
+Entorno de esta comparación: Python 3.13.18, pandas 3.0.5, numpy 2.5.3, Linux 6.18.44-fc-v880
+A: resultados/cifras_informe.csv (repositorio)  (627 cifras)
+B: resultados/cifras_informe.csv (PC de Tomás, Windows + Spyder)  (626 cifras)
+Cifras comparadas: 626; iguales (tolerancia relativa 1e-10): 626; distintas: 0
+  idénticas bit a bit: 334; mayor diferencia relativa en las demás (sin contar residuos < 1e-8): 3.4e-13
+Solo en A: ['V01']
+Solo en B: []
+  V01 solo se calcula si está instalado scikit-learn (es una validación; ninguna otra cifra depende de ese paquete).
+[OK] Las dos corridas producen las mismas cifras.

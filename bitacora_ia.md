@@ -18,6 +18,7 @@ Desde el entorno de Claude no se puede acceder a Yahoo Finance ni al Banco Centr
 7. *Informe:* "Todo lo que esté en el informe, sepamos exactamente de dónde lo sacamos, y de qué parte del código se ejecutó… Nada calculado por ti a la hora de crear el informe… Las referencias o citas deben ser reales… asegúrate que sean reales de los papers."
 8. *Línea de cálculo:* "Quiero que la consola muestre también qué línea exactamente calcula el número… lo mismo con los otros docs… de qué línea de código se calculó eso y en qué código."
 9. *Auditoría y un solo código:* "Quiero que le hagas una auditoría completa a todo lo que creamos y los entregables, veas de nuevo papers, instrucciones de la E2, y compares con el informe… lo ideal… que el code sea solo uno, y que se conecte a la carpeta de los datos… es clave que cumplamos con todo lo que se nos exige." (Decisión de Tomás: un solo `codigo/main.py`.)
+10. *Corrida en Windows + Spyder (28-11):* "Ya, clone el repo, y corrí main.py, y este fue el output… Es clave que todo lo que puedas chequear tú directamente del GitHub lo veas tú." (Tomás pegó la consola; Claude revisó su `log_ejecucion.txt` y `cifras_informe.csv` en su carpeta.)
 
 ## 3. Qué produjo la IA
 - El plan por fases y la memoria técnica del proyecto (fuera del repositorio).
@@ -63,6 +64,8 @@ Desde el entorno de Claude no se puede acceder a Yahoo Finance ni al Banco Centr
 | `universo_eventos.csv` y `universo_mensual.csv` estaban en `resultados/` pero el comando principal no los generaba (venían de una prueba suelta) | Auditoría: comparación de archivos al unir el código | Ahora los genera `main()` (sección 2 de la consola) |
 | Riesgo de error de codificación (acentos y flechas) en la consola de Windows | Auditoría | `main()` fija la salida en UTF-8; probado con codificación cp1252 |
 | Redacción de dos citas más fuerte que el texto del artículo (Platanakis et al.; Novy-Marx y Velikov) | Auditoría: relectura de los papers | Redacción ajustada a lo que dice cada artículo |
+| En Spyder aparecía el aviso "global statement … run in an empty namespace" al correr `main.py` (no cambiaba resultados) | Corrida de Tomás en Windows + Spyder | Se quitó la instrucción `global` (el diccionario de marcas se llena en su lugar). `main.py` mantiene el mismo número de líneas: ninguna "línea N" cambió y las 627 cifras quedaron idénticas bit a bit |
+| Sin scikit-learn, `comparar_corridas.py` daba [REVISAR] solo porque faltaba la validación V01 | Misma corrida (626 cifras en vez de 627) | V01 se trata como validación opcional; todas las demás cifras deben coincidir. Evidencia: `resultados/verificaciones/comparacion_pc_tomas_windows_spyder.txt` (626 de 626 iguales) |
 
 **Referencias**
 - Los 15 DOI y los de las fuentes de los métodos se verificaron en Crossref (autores, año, revista, volumen y páginas).

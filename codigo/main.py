@@ -84,7 +84,7 @@ ROB_VM_TOPE = 1.0                  # escalamiento sin apalancamiento (exposició
 # línea donde se registra, esa es su línea. Todo queda en resultados/cifras_informe.csv (calculado_en, a_partir_de).
 
 _CIFRAS = []
-_MARCAS = None
+_MARCAS = {}
 _CODIGO = Path(__file__).resolve().parent
 _PATRON = re.compile(r"\[C:([\w.-]+)\]")
 
@@ -95,9 +95,9 @@ def titulo(texto):
 
 def _marcas():
     """Lee codigo/*.py una vez y devuelve {marca: (archivo, línea)} (solo marcas dentro de comentarios)."""
-    global _MARCAS
-    if _MARCAS is None:
-        _MARCAS = {}
+    # Se llena una sola vez. _MARCAS es un dict que se modifica en su lugar, sin la instrucción 'global'
+    # (así Spyder no muestra el aviso "global statement ... run in an empty namespace").
+    if not _MARCAS:
         for f in sorted(_CODIGO.glob("*.py")):
             for n, linea in enumerate(f.read_text(encoding="utf-8").split("\n"), 1):
                 if "#" not in linea:
@@ -1500,7 +1500,7 @@ def main():
                           ("F3", rotacion_costos(T1, T2, sel)),
                           ("F4", spreads(s_mes, fr[0].to_period("M"))),
                           ("F5", exposicion_vm(diag))]:
-            print(f"  [{id_}] {ruta.relative_to(RAIZ)}")
+            print(f"  [{id_}] {ruta.relative_to(RAIZ).as_posix()}")
 
         # 10. validación
         titulo("10. VALIDACIÓN")

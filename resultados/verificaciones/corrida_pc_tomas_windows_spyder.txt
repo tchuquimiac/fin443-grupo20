@@ -1,0 +1,391 @@
+Consola de la corrida de Tomás en su PC (Windows + Spyder): copia de su resultados/log_ejecucion.txt, sin editar.
+
+
+==============================================================================
+E2 NUGGET FC - ESTRATEGIAS BASADAS EN RIESGO VS 1/N EN EL IPSA (datos públicos)
+==============================================================================
+  Entorno: Python 3.12.11, pandas 3.0.0, numpy 2.4.2, scipy 1.17.0, Windows (solo informativo: no es una cifra)
+  Cada cifra termina con '← línea N': la línea de este archivo (codigo/main.py) que la CALCULA.
+  '(a partir de línea M)' = línea de la fórmula de origen cuando la línea N solo la resume, la anualiza
+  o la cambia de unidad. En las tablas se indica la línea de cada columna.
+  Parámetros (PARTE 0 de este archivo); quedan como cifras PAR.<nombre> para que el informe los cite:
+  [PAR.INICIO_UNIVERSO] Parámetro (PARTE 0): 2018-09-24   ← línea 40
+  [PAR.FIN_MUESTRA] Parámetro (PARTE 0): 2026-06-30   ← línea 48
+  [PAR.UMBRAL_DIA_SIN_MERCADO] Parámetro (PARTE 0): 0.9000   ← línea 49
+  [PAR.DIAS_ANIO] Parámetro (PARTE 0): 252   ← línea 50
+  [PAR.VENTANA] Parámetro (PARTE 0): 252   ← línea 55
+  [PAR.MIN_COBERTURA_VENTANA] Parámetro (PARTE 0): 0.9000   ← línea 56
+  [PAR.GAMMA] Parámetro (PARTE 0): 3.0000   ← línea 57
+  [PAR.GMV_SOLO_LARGOS] Parámetro (PARTE 0): True   ← línea 58
+  [PAR.VM_VENTANA_CORTA] Parámetro (PARTE 0): 21   ← línea 59
+  [PAR.VM_TOPE] Parámetro (PARTE 0): 2.0000   ← línea 60
+  [PAR.EXCLUIR_NEMOS] Parámetro (PARTE 0): []   ← línea 41
+  [PAR.MIN_PARES_SPREAD] Parámetro (PARTE 0): 12   ← línea 63
+  [PAR.COSTOS_FIJOS_PB] Parámetro (PARTE 0): [10, 25, 50, 100]   ← línea 64
+  [PAR.BOOT_BLOQUE] Parámetro (PARTE 0): 5   ← línea 65
+  [PAR.BOOT_REPS] Parámetro (PARTE 0): 4999   ← línea 66
+  [PAR.SEMILLA] Parámetro (PARTE 0): 20261130   ← línea 67
+  [PAR.ALFA] Parámetro (PARTE 0): 0.0500   ← línea 68
+  [PAR.ROB_VENTANA_LARGA] Parámetro (PARTE 0): 504   ← línea 71
+  [PAR.ROB_INICIO_SUBPERIODO] Parámetro (PARTE 0): 2022-10-01   ← línea 72
+  [PAR.ROB_BOOT_BLOQUE] Parámetro (PARTE 0): 10   ← línea 73
+  [PAR.ROB_VM_TOPE] Parámetro (PARTE 0): 1.0000   ← línea 74
+
+==============================================================================
+1. DATOS: LECTURA, LIMPIEZA Y CALIDAD
+==============================================================================
+  [D01] Acciones del universo con datos en Yahoo: 33 de 36   ← línea 264
+  [D12] Acciones que fueron miembros del IPSA en el período (filas de tickers_yahoo.csv): 36   ← línea 263
+  [D02] Acciones sin datos en Yahoo (deslistadas): SM-CHILE B, AESGENER, SECURITY   ← línea 266
+      ticker usado para ITAUCORP: ITAUCL.SN
+      ticker usado para CENCOSHOPP: CENCOMALLS.SN
+      ticker usado para ORO BLANCO: PAMPA.SN
+  [D03] Días eliminados por no haber mercado (>= 90 % sin transacción), hasta FIN_MUESTRA: 4 días   ← línea 276
+      2017-04-19, 2024-10-14, 2024-10-15, 2024-10-16
+  [D04] Calendario limpio: 2354 días, 2017-01-03 a 2026-06-30   ← línea 278 (a partir de línea 274)
+  [D05] Correlación mediana retorno reconstruido vs Adj Close: 1.0000   ← línea 286 (a partir de línea 285)
+  [D06] Días-acción con diferencia > 1 % entre ambos retornos: 85   ← línea 287 (a partir de línea 285)
+  [D07] Retornos anulados de LTM entre 2020-05-26 y 2022-11-03 (Capítulo 11, aumento de capital sin ajustar): 611 días   ← línea 292
+  [D08] Retornos diarios con |r| > 25 % después de limpiar: 5   ← línea 299 (a partir de línea 298)
+      2019-09-27 LTM: +28.4%
+      2020-03-16 LTM: -26.5%
+      2020-03-18 LTM: -44.0%
+      2020-03-18 CAP: -27.5%
+      2020-03-18 VAPORES: -32.7%
+  [D09] Días-acción válidos para estimar spread (con transacción y OHLC coherente): 0.9847 fracción   ← línea 307
+  [D10] TPM promedio en la muestra: 4.4306 % anual   ← línea 316 (a partir de línea 314)
+  [D11] TPM mínima / máxima: 0.50 / 11.25 % anual   ← línea 317 (a partir de línea 314)
+  Tablas: resultados/tablas/qa_acciones.csv, qa_retornos_extremos.csv, qa_calidad_mensual.csv
+
+==============================================================================
+2. UNIVERSO POINT-IN-TIME (composición histórica del IPSA)
+==============================================================================
+  [OK] Lista inicial S&P 24-09-2018 tiene 30 acciones: 30
+  [OK] Cadena de eventos = lista oficial MSCI IPSA 01-09-2026 (31): 31 reconstruidas; faltan []; sobran []
+  [OK] N° de miembros el 2019-06-03 = 29 (prensa): 29
+  [OK] N° de miembros el 2019-09-23 = 30 (prensa): 30
+  [OK] N° de miembros el 2022-01-13 = 28 (prensa): 28
+  [OK] N° de miembros el 2024-09-23 = 28 (prensa): 28
+  [OK] N° de miembros el 2025-09-22 = 30 (prensa): 30
+  Miembros del IPSA después de cada fecha con eventos (fuentes en datos/ipsa_eventos.csv):
+  fecha_efectiva           entran      salen  n_miembros
+      2018-09-24                                      30
+      2019-03-18        MALLPLAZA   ENELGXCH          30
+      2019-06-03                  SM-CHILE B          29
+      2019-09-23              IAM                     30
+      2020-06-01                         LTM          29
+      2020-06-22 SMU | CENCOSHOPP  SALFACORP          30
+      2020-09-21                                      30
+      2021-03-22                                      30
+      2021-09-20                         ILC          29
+      2022-01-13                    AESGENER          28
+      2022-03-21         QUINENCO                     29
+      2022-09-20       ORO BLANCO   SECURITY          29
+      2023-03-20              LTM                     30
+      2023-09-20                       SONDA          29
+      2024-03-18                                      29
+      2024-09-23                  ORO BLANCO          28
+      2025-03-24              ILC                     29
+      2025-09-22        SALFACORP                     30
+      2026-03-23                                      30
+      2026-09-01       ORO BLANCO                     31
+  [U01] Rebalanceos mensuales: 93 (2018-09-28 a 2026-05-29)   ← línea 1309 (a partir de línea 616)
+  [U02] Meses con al menos un miembro del IPSA sin datos en Yahoo: 48 de 93   ← línea 1310 (a partir de línea 429)
+  [U03] Último mes con algún miembro sin datos: 2022-08-31   ← línea 1311 (a partir de línea 429)
+  [U06] Número de rebalanceos: 93   ← línea 1312 (a partir de línea 616)
+  [U07] Primer rebalanceo: 2018-09-28   ← línea 1313 (a partir de línea 616)
+  [U08] Último rebalanceo: 2026-05-29   ← línea 1314 (a partir de línea 616)
+  [U04] Peso máximo en el índice (pesos de sep-2018) de los miembros sin datos: 5.3000 %   ← línea 1315 (a partir de línea 430)
+  [U05] Fechas de revisión del IPSA con fuente en ipsa_eventos.csv (incluye la lista inicial): 20   ← línea 1316
+
+==============================================================================
+3. CARTERAS EN CADA REBALANCEO
+==============================================================================
+  [C01] Acciones por rebalanceo (promedio; mín-máx): 28.3 (26-30)   ← línea 1324 (a partir de línea 637)
+  [C02] Miembros excluidos por datos insuficientes en la ventana (total de casos): 9   ← línea 1325 (a partir de línea 637)
+  [C03] Intensidad de encogimiento Ledoit-Wolf (promedio): 0.1036   ← línea 1326 (a partir de línea 467)
+  [C04] δ de Tu-Zhou (promedio; mín-máx): 0.126 (0.033-0.514)   ← línea 1327 (a partir de línea 564)
+  [C05] Markowitz muestral: exposición bruta Σ|w| promedio (máx): 33.9 (71.0) veces el capital   ← línea 1328 (a partir de línea 638)
+  [C06] Exposición del escalamiento s_t en 1/N (promedio; mín-máx): 1.326 (0.130-2.000)   ← línea 1329 (a partir de línea 586)
+  [C07] Mínima varianza (LW): acciones con peso > 0 (promedio): 16.2796   ← línea 1331 (a partir de línea 1330)
+
+==============================================================================
+4. RESULTADOS FUERA DE MUESTRA, BRUTOS (sin costos)
+==============================================================================
+  Período fuera de muestra: 2018-10-01 a 2026-06-30 (1924 días). CAGR, vol y MDD en fracción; Sharpe anual; rotación mensual Σ|Δw|.
+  [O01] Primer día fuera de muestra: 2018-10-01   ← línea 1349 (a partir de línea 684)
+  [O02] Último día fuera de muestra: 2026-06-30   ← línea 1350 (a partir de línea 684)
+  [O03] Días fuera de muestra: 1924 días   ← línea 1351 (a partir de línea 684)
+  [O04] Estrategias evaluadas (sin contar el ETF): 18   ← línea 1352 (a partir de línea 605)
+
+  [T1] Desempeño bruto fuera de muestra
+                cagr    vol  sharpe    mdd  rotacion
+  estrategia                                        
+  EW          0.0957 0.1976  0.3245 0.4967    0.0610
+  GMV_M       0.0539 0.1826  0.1190 0.4715    0.2964
+  GMV_LW      0.0614 0.1809  0.1584 0.4680    0.2684
+  ERC_M       0.0947 0.1928  0.3230 0.4928    0.0815
+  ERC_LW      0.0949 0.1929  0.3240 0.4930    0.0801
+  MV_M       -1.0000    NaN     NaN 1.0000   32.7783
+  MV_LW      -1.0000    NaN     NaN 1.0000   23.5536
+  TZ_M        0.2648 1.3247  0.5889 0.9507    3.6320
+  EW_VM       0.0548 0.2697  0.1588 0.6208    0.4639
+  GMV_M_VM    0.0343 0.2582  0.0774 0.5945    0.6592
+  GMV_LW_VM   0.0443 0.2465  0.1079 0.5835    0.6244
+  ERC_M_VM    0.0693 0.2562  0.2069 0.5832    0.4704
+  ERC_LW_VM   0.0691 0.2566  0.2064 0.5844    0.4701
+  MV_M_VM    -1.0000    NaN     NaN 1.0000   27.1922
+  MV_LW_VM   -1.0000    NaN     NaN 1.0000   15.8908
+  TZ_M_VM     0.2457 7.7987  0.4116 0.9927    4.0839
+  GMVU_M      0.0476 0.1924  0.0905 0.4899    0.5661
+  GMVU_LW     0.0579 0.1864  0.1411 0.4624    0.4372
+  ETF_IPSA    0.0451 0.2160  0.0920 0.4666       NaN
+  Línea que calcula cada columna:
+    cagr: ← línea 702
+    vol: ← línea 703
+    sharpe: ← línea 704
+    mdd: ← línea 705
+    rotacion: ← línea 710 (a partir de línea 671)
+  [T1Q.MV_M] MV_M pierde todo el capital (quiebra) el: 2019-01-16   ← línea 701 (a partir de línea 678)
+  [T1Q.MV_LW] MV_LW pierde todo el capital (quiebra) el: 2019-01-18   ← línea 701 (a partir de línea 678)
+  [T1Q.MV_M_VM] MV_M_VM pierde todo el capital (quiebra) el: 2019-01-16   ← línea 701 (a partir de línea 678)
+  [T1Q.MV_LW_VM] MV_LW_VM pierde todo el capital (quiebra) el: 2019-01-18   ← línea 701 (a partir de línea 678)
+  [O05] Estrategias que pierden todo el capital (quiebra): 4   ← línea 1357 (a partir de línea 701)
+
+==============================================================================
+5. SPREADS ESTIMADOS (Abdi y Ranaldo 2017) Y LIQUIDEZ
+==============================================================================
+  [S01] Spread efectivo mediano (acción-mes, ec. 10 'monthly corrected'): 0.0069 fracción del precio   ← línea 1366 (a partir de línea 740)
+  [S02] Medio spread mediano (costo por unidad transada): 0.0034 fracción   ← línea 1367 (a partir de línea 740)
+  [S03] Acción-meses con spread estimado = 0 (estimación negativa llevada a 0): 0.3083 fracción   ← línea 1368 (a partir de línea 740)
+  [S04] Spread mediano versión 'two-day corrected' (ec. 11, robustez): 0.0081 fracción   ← línea 1369 (a partir de línea 742)
+  [S05] Spreads reemplazados por la mediana del mes (menos de 12 pares válidos): 119 acción-meses   ← línea 756
+
+  [S06] Por año: spread AR mediano, proporción promedio de retornos cero, monto diario mediano según Yahoo (MM CLP)
+        spread_mediano prop_retornos_cero_promedio  monto_mediano_MMCLP_yahoo
+  Date                                                                       
+  2018          0.0050                      0.0166                  1601.1714
+  2019          0.0064                      0.0388                   190.6146
+  2020          0.0078                      0.0367                   171.2077
+  2021          0.0065                      0.0277                   156.6974
+  2022          0.0084                      0.0328                    99.4176
+  2023          0.0075                      0.0286                   115.3169
+  2024          0.0065                      0.0292                   319.2221
+  2025          0.0061                      0.0323                  1996.9898
+  2026          0.0088                      0.0246                  2198.4316
+  Línea que calcula cada columna:
+    spread_mediano: ← línea 1371 (a partir de línea 740)
+    prop_retornos_cero_promedio: ← línea 1373 (a partir de línea 813)
+    monto_mediano_MMCLP_yahoo: ← línea 1375 (a partir de línea 1374)
+  Nota: el monto de Yahoo cambia de escala entre años (registro del volumen, no liquidez real); Amihud solo
+  se usa para comparar acciones dentro de un mismo año (validación V10).
+
+==============================================================================
+6. RESULTADOS NETOS DE COSTOS (medio spread estimado × rotación)
+==============================================================================
+
+  [T2] Desempeño NETO fuera de muestra (costos Abdi-Ranaldo); costo_anual = costos pagados por año (fracción)
+                cagr    vol  sharpe    mdd  costo_anual  dif_sharpe_vs_1N
+  estrategia                                                             
+  EW          0.0923 0.1976  0.3086 0.4977       0.0031            0.0000
+  GMV_M       0.0388 0.1828  0.0391 0.4770       0.0144           -0.2695
+  GMV_LW      0.0475 0.1811  0.0844 0.4728       0.0132           -0.2242
+  ERC_M       0.0904 0.1928  0.3023 0.4947       0.0039           -0.0063
+  ERC_LW      0.0907 0.1930  0.3037 0.4949       0.0038           -0.0050
+  MV_M       -1.0000    NaN     NaN 1.0000       0.0371               NaN
+  MV_LW      -1.0000    NaN     NaN 1.0000       0.0256               NaN
+  TZ_M        0.0058 1.3430  0.4401 0.9507       0.1864            0.1315
+  EW_VM       0.0314 0.2699  0.0745 0.6285       0.0224           -0.2341
+  GMV_M_VM    0.0031 0.2585 -0.0427 0.6218       0.0306           -0.3514
+  GMV_LW_VM   0.0142 0.2468 -0.0122 0.6097       0.0292           -0.3208
+  ERC_M_VM    0.0454 0.2564  0.1176 0.6008       0.0225           -0.1910
+  ERC_LW_VM   0.0453 0.2568  0.1173 0.6017       0.0225           -0.1913
+  MV_M_VM    -1.0000    NaN     NaN 1.0000       0.0272               NaN
+  MV_LW_VM   -1.0000    NaN     NaN 1.0000       0.0160               NaN
+  TZ_M_VM    -0.0504 7.8030  0.3844 0.9927       0.2075            0.0758
+  GMVU_M      0.0164 0.1933 -0.0679 0.5383       0.0301           -0.3765
+  GMVU_LW     0.0338 0.1868  0.0157 0.4993       0.0230           -0.2929
+  Línea que calcula cada columna:
+    cagr: ← línea 702 (a partir de línea 677)
+    vol: ← línea 703 (a partir de línea 677)
+    sharpe: ← línea 704 (a partir de línea 677)
+    mdd: ← línea 705 (a partir de línea 677)
+    costo_anual: ← línea 1393 (a partir de línea 761)
+    dif_sharpe_vs_1N: ← línea 1395
+  [O06] Carteras base cuya versión escalada tiene MENOR Sharpe neto que la original: 6 de 6   ← línea 1403 (a partir de línea 1402)
+  [O07] Carteras base que no quiebran (con versión escalada comparable): 6   ← línea 1404 (a partir de línea 1401)
+  [O08] Estrategias con mayor Sharpe neto que 1/N: TZ_M, TZ_M_VM   ← línea 1405 (a partir de línea 1395)
+
+==============================================================================
+7. COSTO DE EQUILIBRIO FRENTE A 1/N
+==============================================================================
+  c* = costo plano por unidad transada (una vía) que iguala el Sharpe neto con el de 1/N (ambas pagan).
+  k* = cuántas veces los costos estimados con Abdi-Ranaldo igualan los Sharpe (k* < 1: con los costos
+       estimados ya no supera a 1/N). NaN = no supera a 1/N ni sin costos; inf = la supera en todo el rango
+       buscado (c hasta 500 pb; k hasta 20). Se toma el PRIMER cruce (ver costo_equilibrio, PARTE 9).
+  [B01] Costo estimado de 1/N por unidad transada (mediana de C_t / rotación_t): 0.0032 fracción   ← línea 1413
+
+  [T3] Costo de equilibrio c* (pb por unidad transada) vs costo estimado AR (pb, mediana); k* = multiplicador de los costos AR
+              c_equilibrio_pb  costo_estimado_pb  k_equilibrio  rotacion
+  estrategia                                                            
+  GMV_M                   NaN            35.2181           NaN    0.2964
+  GMV_LW                  NaN            34.4272           NaN    0.2684
+  ERC_M                   NaN            32.2306           NaN    0.0815
+  ERC_LW                  NaN            32.3070           NaN    0.0801
+  TZ_M                88.9035            32.7367        1.9764    3.6320
+  EW_VM                   NaN            34.8703           NaN    0.4639
+  GMV_M_VM                NaN            34.4964           NaN    0.6592
+  GMV_LW_VM               NaN            35.3218           NaN    0.6244
+  ERC_M_VM                NaN            34.8690           NaN    0.4704
+  ERC_LW_VM               NaN            34.8717           NaN    0.4701
+  TZ_M_VM            422.9668            33.2434        7.3925    4.0839
+  GMVU_M                  NaN            33.5045           NaN    0.5661
+  GMVU_LW                 NaN            33.2691           NaN    0.4372
+  Línea que calcula cada columna:
+    c_equilibrio_pb: ← línea 1423 (a partir de línea 803)
+    costo_estimado_pb: ← línea 1423 (a partir de línea 1422)
+    k_equilibrio: ← línea 803
+    rotacion: ← línea 710 (a partir de línea 671)
+
+==============================================================================
+8. TEST DE LEDOIT Y WOLF (2008): SHARPE NETO DE CADA ESTRATEGIA MENOS EL DE 1/N
+==============================================================================
+  Retornos diarios netos en exceso de rf; bootstrap circular por bloques de 5 días, 4999 remuestras, semilla 20261130; Holm sobre los p-valores del bootstrap.
+
+  [T4] Diferencia de Sharpe neto vs 1/N (anualizada) y p-valores
+              dif_sharpe_anual  error_est_anual  p_hac  p_bootstrap  p_holm
+  estrategia                                                               
+  GMV_M                -0.2696           0.1698 0.1124       0.1106  1.0000
+  GMV_LW               -0.2243           0.1547 0.1472       0.1388  1.0000
+  ERC_M                -0.0063           0.0253 0.8039       0.7986  1.0000
+  ERC_LW               -0.0050           0.0245 0.8399       0.8382  1.0000
+  TZ_M                  0.1315           0.4010 0.7429       0.7484  1.0000
+  EW_VM                -0.2342           0.1816 0.1972       0.2014  1.0000
+  GMV_M_VM             -0.3514           0.2374 0.1388       0.1400  1.0000
+  GMV_LW_VM            -0.3209           0.2335 0.1692       0.1746  1.0000
+  ERC_M_VM             -0.1911           0.1828 0.2958       0.3004  1.0000
+  ERC_LW_VM            -0.1914           0.1827 0.2948       0.2992  1.0000
+  TZ_M_VM               0.0758           0.4223 0.8575       0.8562  1.0000
+  GMVU_M               -0.3766           0.2532 0.1370       0.1358  1.0000
+  GMVU_LW              -0.2930           0.2136 0.1702       0.1668  1.0000
+  Línea que calcula cada columna:
+    dif_sharpe_anual: ← línea 1442 (a partir de línea 835)
+    error_est_anual: ← línea 1442 (a partir de línea 876)
+    p_hac: ← línea 877
+    p_bootstrap: ← línea 902
+    p_holm: ← línea 911
+  [P01] Estrategias con Sharpe neto significativamente DISTINTO de 1/N al 5 % (Holm): 0 de 13   ← línea 1451 (a partir de línea 911)
+  [P02] Estrategias comparadas con 1/N en el test (excluye 1/N y las que quiebran): 13   ← línea 1452
+  [P03] p-valor bootstrap mínimo entre las estrategias (sin ajuste): 0.1106 (GMV_M)   ← línea 1453 (a partir de línea 902)
+  [P04] p-valor bootstrap máximo entre las estrategias (sin ajuste): 0.8562 (TZ_M_VM)   ← línea 1454 (a partir de línea 902)
+  [P05] p-valor ajustado por Holm mínimo: 1.0000   ← línea 1455 (a partir de línea 911)
+
+==============================================================================
+9. SENSIBILIDAD: SHARPE NETO CON OTROS COSTOS
+==============================================================================
+
+  [T5] Sharpe neto según el costo supuesto
+              bruto  AR_mensual  AR_dos_dias  fijo_10pb  fijo_25pb  fijo_50pb  fijo_100pb
+  estrategia                                                                             
+  EW         0.3245      0.3086       0.3041     0.3202     0.3136     0.3026      0.2807
+  GMV_M      0.1190      0.0391       0.0302     0.0987     0.0682     0.0175     -0.0837
+  GMV_LW     0.1584      0.0844       0.0762     0.1398     0.1119     0.0653     -0.0276
+  ERC_M      0.3230      0.3023       0.2971     0.3172     0.3086     0.2941      0.2652
+  ERC_LW     0.3240      0.3037       0.2984     0.3183     0.3097     0.2955      0.2671
+  TZ_M       0.5889      0.4401       0.4257     0.5553     0.5044     0.4187      0.2480
+  EW_VM      0.1588      0.0745       0.0568     0.1374     0.1052     0.0516     -0.0556
+  GMV_M_VM   0.0774     -0.0427      -0.0563     0.0457    -0.0018    -0.0810     -0.2385
+  GMV_LW_VM  0.1079     -0.0122      -0.0265     0.0765     0.0293    -0.0494     -0.2058
+  ERC_M_VM   0.2069      0.1176       0.1005     0.1840     0.1497     0.0925     -0.0218
+  ERC_LW_VM  0.2064      0.1173       0.1002     0.1836     0.1494     0.0923     -0.0218
+  TZ_M_VM    0.4116      0.3844       0.3817     0.4053     0.3957     0.3796      0.3474
+  GMVU_M     0.0905     -0.0679      -0.0905     0.0539    -0.0011    -0.0925     -0.2736
+  GMVU_LW    0.1411      0.0157      -0.0023     0.1117     0.0677    -0.0056     -0.1515
+  Línea que calcula cada columna:
+    bruto: ← línea 704
+    AR_mensual: ← línea 704 (a partir de línea 677)
+    AR_dos_dias: ← línea 775 (a partir de línea 1465)
+    fijo_10pb: ← línea 775 (a partir de línea 1467)
+    fijo_25pb: ← línea 775 (a partir de línea 1467)
+    fijo_50pb: ← línea 775 (a partir de línea 1467)
+    fijo_100pb: ← línea 775 (a partir de línea 1467)
+
+==============================================================================
+9b. ROBUSTEZ: DIFERENCIA DE SHARPE NETO VS 1/N CAMBIANDO UN SUPUESTO A LA VEZ
+==============================================================================
+  R1: ventana 504 días (primer rebalanceo 2019-01-31, 89 rebalanceos; en R1 1/N también parte en esa fecha).
+  R2: subperíodo desde 2022-10-01 (925 días, sin miembros faltantes).
+  R3: p-valor del bootstrap con bloques de 10 días.  R4: escalamiento con tope 1.0.
+
+  [T6] Robustez: diferencia de Sharpe neto vs 1/N (NaN = quiebra o no aplica) y p-valor con bloque 10
+              principal  R1_ventana_504  R2_desde_2022_10  R4_vm_sin_apalancar  R3_p_boot_b10
+  estrategia                                                                                 
+  GMV_M         -0.2695         -0.1731           -0.3175                  NaN         0.1180
+  GMV_LW        -0.2242         -0.1402           -0.2490                  NaN         0.1502
+  ERC_M         -0.0063          0.0043            0.0321                  NaN         0.8026
+  ERC_LW        -0.0050          0.0043            0.0334                  NaN         0.8364
+  MV_M              NaN             NaN               NaN                  NaN            NaN
+  MV_LW             NaN             NaN               NaN                  NaN            NaN
+  TZ_M           0.1315          0.1836           -0.7043                  NaN         0.7512
+  EW_VM         -0.2341         -0.0696           -0.2510              -0.1580         0.2058
+  GMV_M_VM      -0.3514         -0.2019           -0.3120              -0.3406         0.1412
+  GMV_LW_VM     -0.3208         -0.1743           -0.2782              -0.3201         0.1718
+  ERC_M_VM      -0.1910         -0.0525           -0.1799              -0.1549         0.3032
+  ERC_LW_VM     -0.1913         -0.0526           -0.1813              -0.1538         0.3024
+  MV_M_VM           NaN             NaN               NaN                  NaN            NaN
+  MV_LW_VM          NaN             NaN               NaN                  NaN            NaN
+  TZ_M_VM        0.0758          0.1721           -0.7882               0.0971         0.8566
+  GMVU_M        -0.3765         -0.2006           -0.4190                  NaN         0.1444
+  GMVU_LW       -0.2929         -0.1557           -0.2793                  NaN         0.1748
+  Línea que calcula cada columna:
+    principal: ← línea 1395
+    R1_ventana_504: ← línea 973 (a partir de línea 963)
+    R2_desde_2022_10: ← línea 979 (a partir de línea 963)
+    R4_vm_sin_apalancar: ← línea 983 (a partir de línea 963)
+    R3_p_boot_b10: ← línea 989 (a partir de línea 902)
+  [R01] Con ventana de 504 días, estrategias que quiebran: MV_M (2020-04-14), MV_LW (2020-04-14), MV_M_VM (2019-04-10), MV_LW_VM (2019-04-15)   ← línea 991
+  [R05] R1: primer rebalanceo con ventana larga: 2019-01-31   ← línea 990
+  [R06] R1: rebalanceos con ventana larga: 89   ← línea 990
+  [R07] R2: días del subperíodo: 925 días   ← línea 992
+  [R03] Estrategias con Sharpe neto mayor que 1/N (principal / R1 / R2 / R4): 2 / 4 / 2 / 1   ← línea 1488
+  [R08] Estrategias con Sharpe neto mayor que 1/N (principal): 2   ← línea 1488
+  [R09] Estrategias con Sharpe neto mayor que 1/N (R1_ventana_504): 4   ← línea 1488
+  [R10] Estrategias con Sharpe neto mayor que 1/N (R2_desde_2022_10): 2   ← línea 1488
+  [R11] Estrategias con Sharpe neto mayor que 1/N (R4_vm_sin_apalancar): 1   ← línea 1488
+  [R04] Estrategias con p del bootstrap (bloque 10) < 5 % sin ajuste: 0   ← línea 1493 (a partir de línea 989)
+
+==============================================================================
+9c. FIGURAS (resultados/figuras/)
+==============================================================================
+  [F1] resultados\figuras\F1_riqueza_neta.png
+  [F2] resultados\figuras\F2_sharpe_vs_costo.png
+  [F3] resultados\figuras\F3_rotacion_y_costos.png
+  [F4] resultados\figuras\F4_spreads_AR.png
+  [F5] resultados\figuras\F5_exposicion_vm.png
+
+==============================================================================
+10. VALIDACIÓN
+==============================================================================
+  (matrices de prueba: ventana al 2022-07-29, N = 28)
+  [V01] scikit-learn no instalado: se omite la comparación (no afecta resultados)
+  [V02] GMV solo largos: violación relativa máxima de KKT en 186 matrices [OK]: 0.0000   ← línea 1102
+  [V03] GMV con cortos (fórmula cerrada): Σw = 1 y Σw igual en todos los activos [OK]: 0.0000   ← línea 1107
+  [V04] ERC: dispersión relativa de las contribuciones al riesgo [OK]: 0.0000   ← línea 1123
+  [V05] GMV tiene la menor varianza dentro de la ventana [OK]: 0.0286 var. anual   ← línea 1132 (a partir de línea 1130)
+  [V06] Tu-Zhou: δ en [0,1] y T > N+4 [OK]: 0.2072 δ   ← línea 564
+  [V07] Motor vs implementación independiente (1/N), diferencia máxima diaria [OK]: 0.0000   ← línea 1161
+  [V08] Sin mirar el futuro: pesos hasta 2022-07-29 con otro futuro, diferencia máxima [OK]: 0.0000   ← línea 1177
+  [V09] Caso a mano (deriva y rotación) [OK]: 0.1000 rotación   ← línea 1187
+  [V10] Spearman promedio (por año, entre acciones) spread AR vs iliquidez de Amihud [OK]: 0.1373 (10 años)   ← línea 1213 (a partir de línea 1212)
+  [V11] Costos: motor con costos vs serie bruta menos costos, diferencia máxima [OK]: 0.0000   ← línea 1218
+  [V12] En c* los Sharpe netos coinciden: diferencia máxima (2 estrategias) [OK]: 0.0000   ← línea 1226
+  [V13] Test HAC: tasa de rechazo con H0 verdadera (300 simulaciones, T=1924) [OK]: 0.0667   ← línea 1234
+  [V14] Error estándar HAC / iid (Jobson-Korkie-Memmel), ERC_LW vs 1/N bruto [OK]: 0.9624   ← línea 1241
+  [V15] Abdi-Ranaldo, caso a mano (spread verdadero ≈ 2 %) [OK]: 0.0200   ← línea 1249
+  [V16] Núcleo de robustez con parámetros principales = T2 (Sharpe neto), diferencia máxima [OK]: 0.0000   ← línea 1256
+
+==============================================================================
+RESUMEN
+==============================================================================
+  626 cifras registradas en resultados/cifras_informe.csv
+  Tiempo total: 108.3 s
