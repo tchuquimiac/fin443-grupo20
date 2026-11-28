@@ -75,3 +75,14 @@ Desde el entorno de Claude no se puede acceder a Yahoo Finance ni al Banco Centr
 - La IA no tuvo acceso a WoS/JCR: el cuartil lo confirma el grupo.
 - La IA no envió correos ni hizo commits en nombre de los integrantes.
 - Ningún PDF disponible es la versión publicada: 13 son working papers, uno es el manuscrito aceptado (Platanakis et al.) y otro un manuscrito del autor (Amihud). Por eso la columna `pagina` indica en qué versión se comprobó cada uso.
+
+**Búsqueda y verificación de referencias (Nicolás Lama, `nicolama7`)**
+
+- Herramienta: Claude (Anthropic), en una sesión propia de Nicolás, en paralelo a la de Tomás.
+- Prompts principales: "Necesito 15 referencias WoS Q1–Q2 que existan, tengan PDF descargable y no estén registradas en el foro (adjunto capturas del foro)"; "dame cada una con DOI, cita APA, revista, cuartil y responsable".
+- Qué verificó Nicolás:
+  - Que cada DOI existiera en Crossref y que autores, año, revista, volumen y páginas coincidieran con la cita APA.
+  - Que ningún DOI estuviera ya registrado en el foro (Ctrl+F de cada DOI antes de publicar).
+  - Que cada PDF fuera el artículo correcto (título y autores en la primera página).
+  - En las referencias 1 a 3, que el resumen, el uso y la página de referencias_E2.csv calzaran con el texto del PDF.
+- Lo que la IA propuso y se descartó: varias referencias candidatas que ya estaban registradas por otros grupos en el foro.
