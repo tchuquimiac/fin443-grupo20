@@ -184,6 +184,7 @@ Qué cambia según el computador:
 
 ```
 LEEME.md                  este archivo
+README.md                 portada de GitHub: apunta a este archivo
 requirements.txt          paquetes de Python
 informe.pdf               el informe (9 páginas)
 bitacora_ia.md            herramientas de IA, prompts y qué verificó el grupo
